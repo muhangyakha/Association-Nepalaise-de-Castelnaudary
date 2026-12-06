@@ -4,15 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Association Népalaise de Castelnaudary | Fondée en 2026</title>
-    
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    
+
     <!-- Google Fonts: Cinzel, Plus Jakarta Sans & Noto Sans Devanagari -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
+
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
@@ -38,7 +38,7 @@
     </script>
 
     <style>
-        /* Custom subtle patterns and glassmorphism */
+        /* Custom gradients, card animations, and bilingual visibility rules */
         .hero-gradient {
             background: linear-gradient(135deg, rgba(15, 23, 42, 0.88) 0%, rgba(0, 56, 147, 0.78) 55%, rgba(220, 20, 60, 0.72) 100%);
         }
@@ -52,11 +52,15 @@
         .nepali-border {
             background: linear-gradient(90deg, #003893 0%, #DC143C 50%, #002395 100%);
         }
-        /* Hide inactive language elements cleanly */
-        body.lang-fr .ne-text { display: none; }
-        body.lang-ne .fr-text { display: none; }
-        body.lang-fr .ne-inline { display: none; }
-        body.lang-ne .fr-inline { display: none; }
+        /* Clean toggle between French (lang-fr) and Nepali (lang-ne) */
+        body.lang-fr .ne-text,
+        body.lang-fr .ne-inline {
+            display: none;
+        }
+        body.lang-ne .fr-text,
+        body.lang-ne .fr-inline {
+            display: none;
+        }
     </style>
 </head>
 <body class="lang-fr bg-slate-50 text-slate-800 font-sans antialiased selection:bg-nepalRed selection:text-white">
@@ -71,10 +75,10 @@
                 <span class="flex items-center gap-1.5">
                     <i class="fa-solid fa-landmark text-amber-400"></i>
                     <span class="fr-inline">Association Loi 1901 • Fondée en 2026</span>
-                    <span class="ne-inline">फ्रान्स कानुन १९०१ अन्तर्गत दर्ता • स्थापना सन् २०२६</span>
+                    <span class="ne-inline font-nepali">फ्रान्स कानुन १९०१ अन्तर्गत दर्ता • स्थापना सन् २०२६</span>
                 </span>
                 <span class="hidden md:inline text-slate-600">|</span>
-                <a href="https://maps.google.com/?q=27+Rue+Andre+Gide,+11400+Castelnaudary,+France" target="_blank" class="hidden sm:flex items-center gap-1.5 hover:text-white transition">
+                <a href="https://maps.google.com/?q=27+Rue+Andre+Gide,+11400+Castelnaudary,+France" target="_blank" rel="noopener" class="hidden sm:flex items-center gap-1.5 hover:text-white transition">
                     <i class="fa-solid fa-location-dot text-nepalRed"></i>
                     <span>27 Rue André Gide, 11400 Castelnaudary</span>
                 </a>
@@ -92,46 +96,37 @@
         </div>
     </div>
 
-    <!-- Main Navigation Header -->
+    <!-- Main Sticky Navigation Header -->
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-200/80">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-20">
-                <!-- Logo & Association Title -->
+                <!-- Logo & Title -->
                 <a href="#accueil" class="flex items-center gap-3 group">
-                    <!-- Custom SVG Crest matching the PDF emblem -->
                     <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-sky-50 border-2 border-nepalBlue/30 shadow-inner flex items-center justify-center overflow-hidden shrink-0 group-hover:scale-105 transition">
+                        <!-- Custom Mini SVG Crest -->
                         <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-                            <!-- Sky Background -->
                             <circle cx="60" cy="60" r="58" fill="#E0F2FE"/>
-                            <!-- Himalayas -->
                             <polygon points="15,75 45,32 65,55 82,28 108,75" fill="#FFFFFF" stroke="#64748B" stroke-width="1.5"/>
                             <polygon points="45,32 54,48 45,45 38,50" fill="#CBD5E1"/>
                             <polygon points="82,28 90,46 81,43 74,48" fill="#CBD5E1"/>
-                            <!-- Nepali Pagoda (Left) -->
                             <rect x="20" y="64" width="16" height="12" fill="#D97706"/>
                             <polygon points="15,64 28,54 41,64" fill="#F59E0B" stroke="#92400E" stroke-width="1"/>
                             <polygon points="18,55 28,46 38,55" fill="#FBBF24" stroke="#92400E" stroke-width="1"/>
                             <line x1="28" y1="46" x2="28" y2="41" stroke="#B45309" stroke-width="1.5"/>
-                            <!-- Castelnaudary Windmill (Right) -->
                             <rect x="85" y="56" width="14" height="20" rx="2" fill="#94A3B8" stroke="#475569" stroke-width="1"/>
                             <polygon points="84,56 92,46 100,56" fill="#1E3A8A"/>
                             <line x1="78" y1="42" x2="106" y2="64" stroke="#334155" stroke-width="2"/>
                             <line x1="106" y1="42" x2="78" y2="64" stroke="#334155" stroke-width="2"/>
-                            <!-- Crossed Flags (Nepal & France) -->
                             <line x1="52" y1="74" x2="66" y2="48" stroke="#334155" stroke-width="1.5"/>
                             <line x1="68" y1="74" x2="54" y2="48" stroke="#334155" stroke-width="1.5"/>
-                            <!-- Nepal Flag -->
                             <polygon points="56,50 44,54 53,58 44,63 54,64" fill="#DC143C" stroke="#003893" stroke-width="1"/>
-                            <!-- France Flag -->
                             <g transform="translate(64,50) rotate(12)">
                                 <rect x="0" y="0" width="4" height="11" fill="#002395"/>
                                 <rect x="4" y="0" width="4" height="11" fill="#FFFFFF"/>
                                 <rect x="8" y="0" width="4" height="11" fill="#ED2939"/>
                             </g>
-                            <!-- Stone Bridge & Canal du Midi Water -->
                             <rect x="10" y="75" width="100" height="8" fill="#78716C"/>
                             <path d="M 38 83 Q 60 73 82 83 L 82 105 L 38 105 Z" fill="#0284C7"/>
-                            <!-- Rhododendron & Lily Floral Accent -->
                             <circle cx="32" cy="94" r="7" fill="#DC143C"/>
                             <circle cx="42" cy="98" r="5" fill="#E11D48"/>
                             <circle cx="84" cy="95" r="6" fill="#FACC15"/>
@@ -148,47 +143,39 @@
                     </div>
                 </a>
 
-                <!-- Desktop Menu -->
+                <!-- Desktop Navigation -->
                 <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-700">
                     <a href="#accueil" class="hover:text-nepalRed transition">
-                        <span class="fr-inline">Accueil</span>
-                        <span class="ne-inline">गृहपृष्ठ</span>
+                        <span class="fr-inline">Accueil</span><span class="ne-inline font-nepali">गृहपृष्ठ</span>
                     </a>
                     <a href="#missions" class="hover:text-nepalRed transition">
-                        <span class="fr-inline">Nos Missions</span>
-                        <span class="ne-inline">हाम्रा उद्देश्यहरू</span>
+                        <span class="fr-inline">Nos Missions</span><span class="ne-inline font-nepali">हाम्रा उद्देश्यहरू</span>
                     </a>
                     <a href="#statuts" class="hover:text-nepalRed transition">
-                        <span class="fr-inline">Bureau & Statuts</span>
-                        <span class="ne-inline">कार्यसमिति र विधान</span>
+                        <span class="fr-inline">Bureau & Statuts</span><span class="ne-inline font-nepali">कार्यसमिति र विधान</span>
                     </a>
                     <a href="#adhesion" class="hover:text-nepalRed transition">
-                        <span class="fr-inline">Adhésion</span>
-                        <span class="ne-inline">सदस्यता</span>
+                        <span class="fr-inline">Adhésion</span><span class="ne-inline font-nepali">सदस्यता</span>
                     </a>
                     <a href="#galerie" class="hover:text-nepalRed transition">
-                        <span class="fr-inline">Galerie Népal</span>
-                        <span class="ne-inline">नेपाल ग्यालरी</span>
+                        <span class="fr-inline">Galerie</span><span class="ne-inline font-nepali">ग्यालरी</span>
                     </a>
                     <a href="#contact" class="hover:text-nepalRed transition">
-                        <span class="fr-inline">Contact</span>
-                        <span class="ne-inline">सम्पर्क</span>
+                        <span class="fr-inline">Contact</span><span class="ne-inline font-nepali">सम्पर्क</span>
                     </a>
                 </nav>
 
                 <!-- Language Switcher & Mobile Menu Toggle -->
                 <div class="flex items-center gap-2 sm:gap-3">
-                    <!-- Bilingual Toggle Button -->
                     <div class="inline-flex rounded-full bg-slate-100 p-1 border border-slate-200 shadow-inner" role="group" aria-label="Sélecteur de langue">
                         <button type="button" id="btn-fr" onclick="setLanguage('fr')" class="px-3 py-1.5 text-xs font-bold rounded-full bg-nepalBlue text-white shadow-sm transition">
                             🇫🇷 FR
                         </button>
-                        <button type="button" id="btn-ne" onclick="setLanguage('ne')" class="px-3 py-1.5 text-xs font-bold rounded-full text-slate-600 hover:text-slate-900 transition">
+                        <button type="button" id="btn-ne" onclick="setLanguage('ne')" class="px-3 py-1.5 text-xs font-bold rounded-full text-slate-600 hover:text-slate-900 transition font-nepali">
                             🇳🇵 नेपाली
                         </button>
                     </div>
 
-                    <!-- Mobile Menu Button -->
                     <button type="button" id="mobile-menu-btn" class="lg:hidden p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 focus:outline-none" aria-label="Menu">
                         <i class="fa-solid fa-bars text-xl"></i>
                     </button>
@@ -199,44 +186,42 @@
         <!-- Mobile Dropdown Navigation -->
         <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 pt-3 pb-5 space-y-2 shadow-lg">
             <a href="#accueil" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl font-semibold text-slate-700 hover:bg-slate-50 hover:text-nepalRed">
-                <span class="fr-inline">Accueil</span><span class="ne-inline">गृहपृष्ठ</span>
+                <span class="fr-inline">Accueil</span><span class="ne-inline font-nepali">गृहपृष्ठ</span>
             </a>
             <a href="#missions" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl font-semibold text-slate-700 hover:bg-slate-50 hover:text-nepalRed">
-                <span class="fr-inline">Nos Missions (Article 2)</span><span class="ne-inline">हाम्रा उद्देश्यहरू (धारा २)</span>
+                <span class="fr-inline">Nos Missions (Article 2)</span><span class="ne-inline font-nepali">हाम्रा उद्देश्यहरू (धारा २)</span>
             </a>
             <a href="#statuts" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl font-semibold text-slate-700 hover:bg-slate-50 hover:text-nepalRed">
-                <span class="fr-inline">Bureau & Statuts Officiels</span><span class="ne-inline">कार्यसमिति र विधान</span>
+                <span class="fr-inline">Bureau & Statuts Officiels</span><span class="ne-inline font-nepali">कार्यसमिति र विधान</span>
             </a>
             <a href="#adhesion" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl font-semibold text-slate-700 hover:bg-slate-50 hover:text-nepalRed">
-                <span class="fr-inline">Devenir Membre</span><span class="ne-inline">सदस्यता आवेदन</span>
+                <span class="fr-inline">Devenir Membre</span><span class="ne-inline font-nepali">सदस्यता आवेदन</span>
             </a>
             <a href="#galerie" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl font-semibold text-slate-700 hover:bg-slate-50 hover:text-nepalRed">
-                <span class="fr-inline">Galerie Photos du Népal</span><span class="ne-inline">नेपालका सुन्दर तस्बिरहरू</span>
+                <span class="fr-inline">Galerie de l'Association</span><span class="ne-inline font-nepali">समुदायको फोटो ग्यालरी</span>
             </a>
             <a href="#contact" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl font-semibold text-slate-700 hover:bg-slate-50 hover:text-nepalRed">
-                <span class="fr-inline">Contact & Siège Social</span><span class="ne-inline">सम्पर्क र कार्यालय</span>
+                <span class="fr-inline">Contact & Siège Social</span><span class="ne-inline font-nepali">सम्पर्क र कार्यालय</span>
             </a>
         </div>
     </header>
 
     <!-- HERO SECTION -->
     <section id="accueil" class="relative min-h-[85vh] flex items-center overflow-hidden">
-        <!-- Stunning Nepal Himalayas Background Image -->
-        <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1920&q=80" 
+        <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1920&q=80"
              onerror="this.src='https://placehold.co/1920x1080/003893/FFFFFF?text=Himalayas+Nepal+-+Castelnaudary'"
-             alt="Montagnes de l'Himalaya au Népal" 
+             alt="Montagnes de l'Himalaya au Népal"
              class="absolute inset-0 w-full h-full object-cover object-center scale-105">
-        
-        <!-- Gradient Overlay -->
+
         <div class="absolute inset-0 hero-gradient"></div>
 
         <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 grid lg:grid-cols-12 gap-10 items-center">
-            <!-- Left Text Column -->
+            <!-- Hero Text -->
             <div class="lg:col-span-7 text-white space-y-6">
                 <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-xs sm:text-sm font-semibold">
                     <span class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
                     <span class="fr-inline">Fondée en 2026 • Loi du 1er juillet 1901</span>
-                    <span class="ne-inline">स्थापना सन् २०२६ • फ्रान्स कानुन १९०१ द्वारा संचालित</span>
+                    <span class="ne-inline font-nepali">स्थापना सन् २०२६ • फ्रान्स कानुन १९०१ द्वारा संचालित</span>
                 </div>
 
                 <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight">
@@ -251,116 +236,100 @@
                     हिमालय र फ्रान्सको कास्टेलनौडारीबीचको सांस्कृतिक तथा मानवीय सेतु। फ्रान्समा बसोबास गर्ने नेपाली समुदायलाई एकताबद्ध गर्ने, आपसी सहयोग र सद्भाव बढाउने तथा नेपाली भाषा, कला, संस्कृति र परम्पराको संरक्षण र प्रवर्द्धन गर्ने हाम्रो मुख्य उद्देश्य हो।
                 </p>
 
-                <!-- Primary CTA Buttons -->
                 <div class="flex flex-wrap gap-4 pt-2">
                     <a href="#adhesion" class="px-6 py-3.5 rounded-xl bg-nepalRed hover:bg-red-700 text-white font-bold shadow-lg shadow-red-900/40 flex items-center gap-2.5 transition transform hover:-translate-y-0.5">
                         <i class="fa-solid fa-user-plus"></i>
                         <span class="fr-inline">Rejoindre l'Association</span>
-                        <span class="ne-inline">सदस्य बन्नुहोस्</span>
+                        <span class="ne-inline font-nepali">सदस्य बन्नुहोस्</span>
                     </a>
                     <a href="#statuts" class="px-6 py-3.5 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/30 text-white font-bold flex items-center gap-2.5 transition">
                         <i class="fa-solid fa-scale-balanced"></i>
                         <span class="fr-inline">Consulter les Statuts</span>
-                        <span class="ne-inline">विधान पढ्नुहोस्</span>
+                        <span class="ne-inline font-nepali">विधान पढ्नुहोस्</span>
                     </a>
                 </div>
 
-                <!-- Quick Official Info Pills -->
+                <!-- Quick Official Info Cards -->
                 <div class="pt-4 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs sm:text-sm">
                     <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl p-3.5">
                         <div class="text-amber-300 font-semibold mb-0.5">
                             <i class="fa-solid fa-user-tie mr-1.5"></i>
-                            <span class="fr-inline">Président</span><span class="ne-inline">अध्यक्ष</span>
+                            <span class="fr-inline">Président</span><span class="ne-inline font-nepali">अध्यक्ष</span>
                         </div>
                         <div class="font-bold text-white">Ganga Ram Ghale</div>
                     </div>
                     <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl p-3.5">
                         <div class="text-emerald-300 font-semibold mb-0.5">
                             <i class="fa-solid fa-phone mr-1.5"></i>
-                            <span class="fr-inline">Téléphone</span><span class="ne-inline">सम्पर्क फोन</span>
+                            <span class="fr-inline">Téléphone</span><span class="ne-inline font-nepali">सम्पर्क फोन</span>
                         </div>
                         <a href="tel:+33768328803" class="font-bold text-white hover:underline">07 68 32 88 03</a>
                     </div>
                     <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl p-3.5">
                         <div class="text-sky-300 font-semibold mb-0.5">
                             <i class="fa-solid fa-map-pin mr-1.5"></i>
-                            <span class="fr-inline">Siège Social (Art. 3)</span><span class="ne-inline">कार्यालय (धारा ३)</span>
+                            <span class="fr-inline">Siège Social (Art. 3)</span><span class="ne-inline font-nepali">कार्यालय (धारा ३)</span>
                         </div>
                         <div class="font-bold text-white truncate">27 Rue André Gide, 11400</div>
                     </div>
                 </div>
             </div>
 
-            <!-- Right Emblem & Visual Card -->
+            <!-- Official Emblem Card -->
             <div class="lg:col-span-5 flex justify-center">
                 <div class="bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-8 shadow-2xl border border-white/50 max-w-md w-full text-center relative">
                     <div class="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-nepalBlue text-white text-xs font-bold tracking-wider uppercase shadow">
                         <span class="fr-inline">Emblème Officiel</span>
-                        <span class="ne-inline">आधिकारिक लोगो</span>
+                        <span class="ne-inline font-nepali">आधिकारिक लोगो</span>
                     </div>
 
-                    <!-- Detailed Vector Emblem inspired by Page 1 of Statuts -->
                     <div class="w-48 h-48 sm:w-56 sm:h-56 mx-auto my-2">
                         <svg viewBox="0 0 240 200" class="w-full h-full drop-shadow-md" xmlns="http://www.w3.org/2000/svg">
-                            <!-- Top Banner Arc -->
                             <path id="bannerCurve" d="M 22,78 Q 120,12 218,78" fill="none"/>
                             <path d="M 18,75 Q 120,5 222,75 L 212,92 Q 120,28 28,92 Z" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/>
                             <text font-size="10.2" font-weight="bold" fill="#1E293B" letter-spacing="0.6">
                                 <textPath href="#bannerCurve" startOffset="50%" text-anchor="middle">ASSOCIATION NÉPALAISE DE CASTELNAUDARY</textPath>
                             </text>
                             <text x="120" y="48" font-size="8.5" font-weight="bold" fill="#003893" text-anchor="middle">FONDÉE EN 2026</text>
-
-                            <!-- Sky -->
                             <path d="M 32,90 Q 120,32 208,90 L 208,135 L 32,135 Z" fill="#BAE6FD"/>
-
-                            <!-- Snow-capped Himalayas -->
+                            <!-- Himalayas -->
                             <polygon points="45,132 95,62 125,95 148,58 195,132" fill="#FFFFFF" stroke="#475569" stroke-width="1.5"/>
                             <polygon points="95,62 108,85 96,81 84,88" fill="#CBD5E1"/>
                             <polygon points="148,58 160,82 147,78 135,85" fill="#CBD5E1"/>
-
-                            <!-- Pagoda Temple (Left - Nepal) -->
+                            <!-- Pagoda -->
                             <rect x="44" y="112" width="28" height="20" fill="#D97706" stroke="#78350F" stroke-width="1"/>
                             <polygon points="36,112 58,96 80,112" fill="#FACC15" stroke="#854D0E" stroke-width="1.2"/>
                             <polygon points="41,97 58,83 75,97" fill="#FDE047" stroke="#854D0E" stroke-width="1.2"/>
                             <polygon points="46,84 58,73 70,84" fill="#FEF08A" stroke="#854D0E" stroke-width="1.2"/>
                             <line x1="58" y1="73" x2="58" y2="66" stroke="#92400E" stroke-width="2"/>
-
-                            <!-- Windmill (Right - Castelnaudary) -->
+                            <!-- Castelnaudary Windmill -->
                             <path d="M 162,132 L 166,98 L 188,98 L 192,132 Z" fill="#D6D3D1" stroke="#57544F" stroke-width="1.2"/>
-                            <polygon points="164,98 177,82 190,98" fill="#475569" stroke="#1E293B" stroke-width="1"/>
-                            <!-- Windmill Blades -->
+                            <polygon points="164,98 177,82 190,98" fill="#475569" stroke="#1E3A8A" stroke-width="1"/>
                             <g stroke="#334155" stroke-width="1.8">
                                 <line x1="152" y1="68" x2="202" y2="108"/>
                                 <line x1="202" y1="68" x2="152" y2="108"/>
                             </g>
-
-                            <!-- Crossed Flags in Center -->
+                            <!-- Crossed Flags -->
                             <line x1="106" y1="130" x2="132" y2="85" stroke="#1E293B" stroke-width="2"/>
                             <line x1="134" y1="130" x2="108" y2="85" stroke="#1E293B" stroke-width="2"/>
-                            <!-- Nepal Flag -->
                             <polygon points="113,88 94,95 109,102 94,111 111,113" fill="#DC143C" stroke="#003893" stroke-width="1.5"/>
                             <circle cx="103" cy="107" r="2.2" fill="#FFFFFF"/>
                             <circle cx="103" cy="96" r="1.5" fill="#FFFFFF"/>
-                            <!-- France Flag -->
                             <g transform="translate(127,88) rotate(16)">
                                 <rect x="0" y="0" width="7" height="19" fill="#002395"/>
                                 <rect x="7" y="0" width="7" height="19" fill="#FFFFFF"/>
                                 <rect x="14" y="0" width="7" height="19" fill="#ED2939"/>
                                 <rect x="0" y="0" width="21" height="19" fill="none" stroke="#334155" stroke-width="0.8"/>
                             </g>
-
-                            <!-- Stone Bridge & Water -->
+                            <!-- Stone Bridge & Canal du Midi Water -->
                             <rect x="28" y="130" width="184" height="14" rx="2" fill="#8C7A6B" stroke="#44403C" stroke-width="1.2"/>
                             <path d="M 78 144 Q 120 124 162 144 L 162 178 L 78 178 Z" fill="#0284C7"/>
-
-                            <!-- Wheat Stalks, Rhododendrons (Laligurans) & Yellow Lilies -->
+                            <!-- Floral Accents -->
                             <path d="M 32,145 Q 15,115 24,85" fill="none" stroke="#D97706" stroke-width="2.5"/>
                             <path d="M 208,145 Q 225,115 216,85" fill="none" stroke="#D97706" stroke-width="2.5"/>
-                            <!-- Red Rhododendrons (Left bottom) -->
                             <circle cx="62" cy="162" r="12" fill="#DC143C"/>
                             <circle cx="78" cy="170" r="10" fill="#B91C1C"/>
                             <circle cx="50" cy="170" r="9" fill="#E11D48"/>
-                            <!-- Yellow Lilies (Right bottom) -->
                             <circle cx="165" cy="164" r="11" fill="#FACC15"/>
                             <circle cx="150" cy="172" r="9" fill="#EAB308"/>
                             <circle cx="180" cy="170" r="9" fill="#FDE047"/>
@@ -369,7 +338,7 @@
 
                     <h2 class="font-display font-bold text-lg text-slate-900">
                         <span class="fr-inline">Amitié Franco-Népalaise</span>
-                        <span class="ne-inline">नेपाल-फ्रान्स मैत्री र एकता</span>
+                        <span class="ne-inline font-nepali">नेपाल-फ्रान्स मैत्री र एकता</span>
                     </h2>
                     <p class="text-xs text-slate-600 mt-1.5 leading-relaxed fr-text">
                         Régie par la Loi du 1er juillet 1901 et le Décret du 16 août 1901 • Durée illimitée (Article 4).
@@ -382,16 +351,16 @@
         </div>
     </section>
 
-    <!-- SECTION 1: NOS MISSIONS & OBJET (ARTICLE 2 DES STATUTS) -->
+    <!-- SECTION 1: NOS MISSIONS (ARTICLE 2 DES STATUTS) -->
     <section id="missions" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         <div class="text-center max-w-3xl mx-auto mb-14">
             <span class="inline-block px-3.5 py-1 rounded-full bg-blue-50 text-nepalBlue text-xs font-bold uppercase tracking-wider mb-3 border border-blue-100">
                 <span class="fr-inline">Article 2 des Statuts Officiels</span>
-                <span class="ne-inline">आधिकारिक विधानको धारा २</span>
+                <span class="ne-inline font-nepali">आधिकारिक विधानको धारा २</span>
             </span>
             <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900">
                 <span class="fr-inline">Objet & Missions de l'Association</span>
-                <span class="ne-inline">संस्थाका मुख्य उद्देश्य र कार्यहरू</span>
+                <span class="ne-inline font-nepali">संस्थाका मुख्य उद्देश्य र कार्यहरू</span>
             </h2>
             <p class="mt-4 text-slate-600 text-base sm:text-lg fr-text">
                 Conformément à l'Article 2 de nos statuts, notre action s'articule autour de quatre piliers fondamentaux au service de la communauté et du dialogue culturel.
@@ -401,16 +370,15 @@
             </p>
         </div>
 
-        <!-- 4 Thematic Mission Cards covering all 11 points of Article 2 -->
         <div class="grid md:grid-cols-2 gap-8">
-            <!-- Pillar 1: Solidarité & Entraide -->
+            <!-- Pillar 1 -->
             <div class="bg-white rounded-2xl p-7 shadow-sm border border-slate-200/80 card-hover relative overflow-hidden">
                 <div class="w-12 h-12 rounded-xl bg-red-50 text-nepalRed flex items-center justify-center text-xl mb-5 border border-red-100">
                     <i class="fa-solid fa-hand-holding-heart"></i>
                 </div>
                 <h3 class="text-xl font-bold text-slate-900 mb-3">
                     <span class="fr-inline">1. Solidarité & Cohésion Communautaire</span>
-                    <span class="ne-inline">१. सामुदायिक एकता र आपसी सहयोग</span>
+                    <span class="ne-inline font-nepali">१. सामुदायिक एकता र आपसी सहयोग</span>
                 </h3>
                 <ul class="space-y-3 text-sm text-slate-600 fr-text">
                     <li class="flex items-start gap-2.5">
@@ -442,14 +410,14 @@
                 </ul>
             </div>
 
-            <!-- Pillar 2: Culture, Langue & Patrimoine -->
+            <!-- Pillar 2 -->
             <div class="bg-white rounded-2xl p-7 shadow-sm border border-slate-200/80 card-hover relative overflow-hidden">
                 <div class="w-12 h-12 rounded-xl bg-blue-50 text-nepalBlue flex items-center justify-center text-xl mb-5 border border-blue-100">
                     <i class="fa-solid fa-gopuram"></i>
                 </div>
                 <h3 class="text-xl font-bold text-slate-900 mb-3">
                     <span class="fr-inline">2. Culture, Langue & Patrimoine Népalais</span>
-                    <span class="ne-inline">२. नेपाली भाषा, संस्कृति र सम्पदाको संरक्षण</span>
+                    <span class="ne-inline font-nepali">२. नेपाली भाषा, संस्कृति र सम्पदाको संरक्षण</span>
                 </h3>
                 <ul class="space-y-3 text-sm text-slate-600 fr-text">
                     <li class="flex items-start gap-2.5">
@@ -476,710 +444,282 @@
                     </li>
                     <li class="flex items-start gap-2.5">
                         <i class="fa-solid fa-circle-check text-nepalBlue mt-1 shrink-0"></i>
-                        <span>वर्षभरि विभिन्न सामाजिक, सांस्कृतिक, शैक्षिक, खेलकुद तथा पारिवारिक कार्यक्रमहरू आयोजना गर्ने।</span>
+                        <span>वर्षभरि सामाजिक, सांस्कृतिक, शैक्षिक, खेलकुद तथा पारिवारिक गतिविधिहरू आयोजना गर्ने।</span>
                     </li>
                 </ul>
             </div>
 
-            <!-- Pillar 3: Accompagnement & Intégration -->
+            <!-- Pillar 3 -->
             <div class="bg-white rounded-2xl p-7 shadow-sm border border-slate-200/80 card-hover relative overflow-hidden">
-                <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl mb-5 border border-amber-100">
-                    <i class="fa-solid fa-passport"></i>
-                </div>
-                <h3 class="text-xl font-bold text-slate-900 mb-3">
-                    <span class="fr-inline">3. Accompagnement & Intégration des Jeunes</span>
-                    <span class="ne-inline">३. नवआगन्तुक सहयोग र युवा पुस्ताको एकीकरण</span>
-                </h3>
-                <ul class="space-y-3 text-sm text-slate-600 fr-text">
-                    <li class="flex items-start gap-2.5">
-                        <i class="fa-solid fa-circle-check text-amber-600 mt-1 shrink-0"></i>
-                        <span>Accompagner les nouveaux arrivants dans leurs démarches administratives, linguistiques et sociales.</span>
-                    </li>
-                    <li class="flex items-start gap-2.5">
-                        <i class="fa-solid fa-circle-check text-amber-600 mt-1 shrink-0"></i>
-                        <span>Participer à l'intégration harmonieuse des jeunes générations dans la société française tout en favorisant la connaissance des valeurs culturelles népalaises.</span>
-                    </li>
-                </ul>
-                <ul class="space-y-3 text-sm text-slate-600 ne-text font-nepali">
-                    <li class="flex items-start gap-2.5">
-                        <i class="fa-solid fa-circle-check text-amber-600 mt-1 shrink-0"></i>
-                        <span>नयाँ आउने नेपालीहरूलाई प्रशासनिक, भाषिक र सामाजिक प्रक्रियाहरूमा आवश्यक मार्गदर्शन र सहयोग गर्ने।</span>
-                    </li>
-                    <li class="flex items-start gap-2.5">
-                        <i class="fa-solid fa-circle-check text-amber-600 mt-1 shrink-0"></i>
-                        <span>नयाँ पुस्तालाई नेपाली सांस्कृतिक मूल्यमान्यताको ज्ञान दिँदै फ्रेन्च समाजमा सहज र सौहार्दपूर्ण रूपमा घुलमिल हुन मद्दत गर्ने।</span>
-                    </li>
-                </ul>
-            </div>
-
-            <!-- Pillar 4: Coopération Institutionnelle & Intérêt Général -->
-            <div class="bg-white rounded-2xl p-7 shadow-sm border border-slate-200/80 card-hover relative overflow-hidden">
-                <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl mb-5 border border-emerald-100">
+                <div class="w-12 h-12 rounded-xl bg-amber-50 text-saffronGold flex items-center justify-center text-xl mb-5 border border-amber-100">
                     <i class="fa-solid fa-handshake-angle"></i>
                 </div>
                 <h3 class="text-xl font-bold text-slate-900 mb-3">
-                    <span class="fr-inline">4. Coopération & Actions d'Intérêt Général</span>
-                    <span class="ne-inline">४. संस्थागत सहकार्य र सार्वजनिक हितका कार्य</span>
+                    <span class="fr-inline">3. Intégration & Partenariats Locaux</span>
+                    <span class="ne-inline font-nepali">३. स्थानीय सहकार्य र सामाजिक समायोजन</span>
+                </h3>
+                <ul class="space-y-3 text-sm text-slate-600 fr-text">
+                    <li class="flex items-start gap-2.5">
+                        <i class="fa-solid fa-circle-check text-saffronGold mt-1 shrink-0"></i>
+                        <span>Faciliter l'intégration et l'accompagnement social et citoyen en France.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <i class="fa-solid fa-circle-check text-saffronGold mt-1 shrink-0"></i>
+                        <span>Collaborer avec les institutions publiques, collectivités et associations locales.</span>
+                    </li>
+                </ul>
+                <ul class="space-y-3 text-sm text-slate-600 ne-text font-nepali">
+                    <li class="flex items-start gap-2.5">
+                        <i class="fa-solid fa-circle-check text-saffronGold mt-1 shrink-0"></i>
+                        <span>फ्रान्समा सामाजिक तथा नागरिक जीवनमा सहज समायोजनका लागि सहयोग गर्ने।</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <i class="fa-solid fa-circle-check text-saffronGold mt-1 shrink-0"></i>
+                        <span>स्थानीय निकाय, सरकारी संस्था तथा अन्य संघसंस्थाहरूसँग सहकार्य गर्ने।</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Pillar 4 -->
+            <div class="bg-white rounded-2xl p-7 shadow-sm border border-slate-200/80 card-hover relative overflow-hidden">
+                <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl mb-5 border border-emerald-100">
+                    <i class="fa-solid fa-heart-pulse"></i>
+                </div>
+                <h3 class="text-xl font-bold text-slate-900 mb-3">
+                    <span class="fr-inline">4. Jeunesse, Santé & Prévention</span>
+                    <span class="ne-inline font-nepali">४. युवा, स्वास्थ्य र सचेतना</span>
                 </h3>
                 <ul class="space-y-3 text-sm text-slate-600 fr-text">
                     <li class="flex items-start gap-2.5">
                         <i class="fa-solid fa-circle-check text-emerald-600 mt-1 shrink-0"></i>
-                        <span>Développer les relations d'amitié et de coopération entre la France et le Népal.</span>
+                        <span>Encourager l'implication des jeunes et des familles dans la vie associative.</span>
                     </li>
                     <li class="flex items-start gap-2.5">
                         <i class="fa-solid fa-circle-check text-emerald-600 mt-1 shrink-0"></i>
-                        <span>Collaborer avec les collectivités territoriales, les établissements scolaires, les services publics et les autres associations.</span>
-                    </li>
-                    <li class="flex items-start gap-2.5">
-                        <i class="fa-solid fa-circle-check text-emerald-600 mt-1 shrink-0"></i>
-                        <span>Participer, dans le respect de la législation française, aux actions d'intérêt général ou de solidarité proposées par les autorités compétentes.</span>
+                        <span>Sensibiliser à la santé, au bien-être, à l'environnement et à la citoyenneté.</span>
                     </li>
                 </ul>
                 <ul class="space-y-3 text-sm text-slate-600 ne-text font-nepali">
                     <li class="flex items-start gap-2.5">
                         <i class="fa-solid fa-circle-check text-emerald-600 mt-1 shrink-0"></i>
-                        <span>नेपाल र फ्रान्सबीचको मित्रता र सहकार्यको सम्बन्धलाई अझ सुदृढ बनाउने।</span>
+                        <span>युवा तथा परिवारहरूलाई संस्थागत र सामुदायिक गतिविधिमा सहभागी गराउने।</span>
                     </li>
                     <li class="flex items-start gap-2.5">
                         <i class="fa-solid fa-circle-check text-emerald-600 mt-1 shrink-0"></i>
-                        <span>स्थानीय निकाय (Mairie), विद्यालयहरू, सार्वजनिक सेवाहरू र अन्य संघसंस्थाहरूसँग सहकार्य गर्ने।</span>
-                    </li>
-                    <li class="flex items-start gap-2.5">
-                        <i class="fa-solid fa-circle-check text-emerald-600 mt-1 shrink-0"></i>
-                        <span>फ्रान्सको कानुनको अधीनमा रही आधिकारिक निकायहरूद्वारा प्रस्तावित सार्वजनिक हित र सामाजिक ऐक्यबद्धताका कार्यहरूमा सहभागी हुने।</span>
+                        <span>स्वास्थ्य, कल्याण, वातावरण तथा नागरिक सचेतनासम्बन्धी कार्यक्रम गर्ने।</span>
                     </li>
                 </ul>
             </div>
         </div>
     </section>
 
-    <!-- SECTION 2: GOUVERNANCE, BUREAU & STATUTS OFFICIELS -->
-    <section id="statuts" class="py-20 bg-slate-900 text-white px-4 sm:px-6 lg:px-8">
+    <!-- SECTION 2: BUREAU EXÉCUTIF & STATUTS -->
+    <section id="statuts" class="py-20 px-4 sm:px-6 lg:px-8 bg-white border-y border-slate-200">
         <div class="max-w-7xl mx-auto">
             <div class="text-center max-w-3xl mx-auto mb-14">
-                <span class="inline-block px-3.5 py-1 rounded-full bg-white/10 text-amber-400 text-xs font-bold uppercase tracking-wider mb-3 border border-white/15">
-                    <span class="fr-inline">Transparence & Administration (Articles 1 à 18)</span>
-                    <span class="ne-inline">पारदर्शिता र प्रशासनिक संरचना (धारा १ देखि १८)</span>
-                </span>
-                <h2 class="font-display text-3xl sm:text-4xl font-bold">
-                    <span class="fr-inline">Le Bureau & Nos Statuts</span>
-                    <span class="ne-inline">कार्यसमिति र आधिकारिक विधान</span>
-                </h2>
-                <p class="mt-3 text-slate-300 text-base fr-text">
-                    Une gouvernance démocratique et transparente conforme à la Loi du 1er juillet 1901.
-                </p>
-                <p class="mt-3 text-slate-300 text-base ne-text font-nepali">
-                    फ्रान्सको १ जुलाई १९०१ को संघसंस्था ऐन अनुसार लोकतान्त्रिक र पारदर्शी कार्यप्रणाली।
-                </p>
-            </div>
-
-            <div class="grid lg:grid-cols-12 gap-10 items-start">
-                <!-- Left Column: Le Bureau & Président Ganga Ram Ghale (Articles 10-13) -->
-                <div class="lg:col-span-5 space-y-6">
-                    <!-- Featured President Card -->
-                    <div class="bg-gradient-to-br from-nepalBlue to-slate-800 rounded-3xl p-7 border border-blue-400/30 shadow-xl">
-                        <div class="flex items-center gap-4 mb-5">
-                            <div class="w-16 h-16 rounded-2xl bg-amber-400 text-slate-900 flex items-center justify-center font-display font-extrabold text-2xl shadow-lg shrink-0">
-                                GG
-                            </div>
-                            <div>
-                                <span class="text-xs font-bold uppercase tracking-wider text-amber-300 block">
-                                    <span class="fr-inline">Président de l'Association (Art. 11)</span>
-                                    <span class="ne-inline">संस्थाका अध्यक्ष (धारा ११)</span>
-                                </span>
-                                <h3 class="text-2xl font-bold text-white mt-0.5">Ganga Ram Ghale</h3>
-                                <p class="text-xs text-blue-200 mt-0.5">Castelnaudary, France</p>
-                            </div>
-                        </div>
-
-                        <p class="text-sm text-slate-200 leading-relaxed mb-5 fr-text">
-                            En vertu de l'<strong>Article 11</strong> des statuts, le Président représente légalement l'association, convoque et préside les réunions et assemblées, signe les documents officiels et assure les relations avec les administrations, collectivités et partenaires.
-                        </p>
-                        <p class="text-sm text-slate-200 leading-relaxed mb-5 ne-text font-nepali">
-                            विधानको <strong>धारा ११</strong> अनुसार अध्यक्षले संस्थाको कानुनी प्रतिनिधित्व गर्नुहुन्छ, बैठक र साधारण सभाहरू आह्वान तथा अध्यक्षता गर्नुहुन्छ, आधिकारिक कागजातहरूमा हस्ताक्षर गर्नुहुन्छ र प्रशासन तथा स्थानीय निकायहरूसँग समन्वय गर्नुहुन्छ।
-                        </p>
-
-                        <div class="space-y-2.5 pt-4 border-t border-white/15 text-sm">
-                            <a href="tel:+33768328803" class="flex items-center gap-3 text-white hover:text-amber-300 transition">
-                                <span class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center"><i class="fa-solid fa-phone"></i></span>
-                                <span class="font-semibold">07 68 32 88 03</span>
-                            </a>
-                            <a href="mailto:associationcastelnepal@mail.fr" class="flex items-center gap-3 text-white hover:text-amber-300 transition">
-                                <span class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center"><i class="fa-solid fa-envelope"></i></span>
-                                <span class="font-semibold break-all">associationcastelnepal@mail.fr</span>
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Composition du Bureau (Article 10, 12, 13) -->
-                    <div class="bg-slate-800/80 rounded-2xl p-6 border border-slate-700">
-                        <h4 class="font-bold text-lg text-white mb-4 flex items-center gap-2">
-                            <i class="fa-solid fa-sitemap text-amber-400"></i>
-                            <span class="fr-inline">Composition du Bureau (Art. 10 - 13)</span>
-                            <span class="ne-inline">कार्यसमिति संरचना (धारा १० - १३)</span>
-                        </h4>
-                        <div class="space-y-3 text-sm text-slate-300">
-                            <div class="p-3 rounded-xl bg-slate-900/70 border border-slate-700/80">
-                                <div class="font-bold text-amber-400">
-                                    <span class="fr-inline">Le Président (Art. 11)</span>
-                                    <span class="ne-inline">अध्यक्ष (धारा ११)</span>
-                                </div>
-                                <p class="text-xs mt-1 fr-inline">Représentation légale, direction des assemblées et exécution des décisions.</p>
-                                <p class="text-xs mt-1 ne-inline font-nepali">कानुनी प्रतिनिधित्व, सभा सञ्चालन र निर्णय कार्यान्वयन।</p>
-                            </div>
-                            <div class="p-3 rounded-xl bg-slate-900/70 border border-slate-700/80">
-                                <div class="font-bold text-sky-400">
-                                    <span class="fr-inline">Le Trésorier (Art. 13)</span>
-                                    <span class="ne-inline">कोषाध्यक्ष (धारा १३)</span>
-                                </div>
-                                <p class="text-xs mt-1 fr-inline">Comptabilité, gestion des recettes/dépenses, suivi bancaire et rapport financier annuel.</p>
-                                <p class="text-xs mt-1 ne-inline font-nepali">लेखापालन, आय-व्यय व्यवस्थापन, बैंक खाता सञ्चालन र वार्षिक आर्थिक प्रतिवेदन।</p>
-                            </div>
-                            <div class="p-3 rounded-xl bg-slate-900/70 border border-slate-700/80">
-                                <div class="font-bold text-emerald-400">
-                                    <span class="fr-inline">Le Secrétaire & Postes Complémentaires (Art. 10 & 12)</span>
-                                    <span class="ne-inline">सचिव तथा अन्य पदहरू (धारा १० र १२)</span>
-                                </div>
-                                <p class="text-xs mt-1 fr-inline">Gestion administrative, procès-verbaux, registre des membres. Possibilité de Vice-Président et adjoints.</p>
-                                <p class="text-xs mt-1 ne-inline font-nepali">प्रशासनिक व्यवस्थापन, माइन्युट लेखन, सदस्य दर्ता किताब। आवश्यकता अनुसार उपाध्यक्ष र सह-पदाधिकारीहरू।</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Right Column: Interactive Accordion of Official Statuts -->
-                <div class="lg:col-span-7 space-y-4">
-                    <div class="bg-slate-800/60 rounded-2xl p-6 border border-slate-700">
-                        <h3 class="text-xl font-bold text-white mb-2">
-                            <span class="fr-inline">Synthèse des Statuts (Loi 1901)</span>
-                            <span class="ne-inline">संस्थाको विधानका मुख्य बुँदाहरू</span>
-                        </h3>
-                        <p class="text-xs text-slate-400 mb-6">
-                            <span class="fr-inline">Cliquez sur chaque rubrique pour consulter les dispositions officielles des articles 1 à 18.</span>
-                            <span class="ne-inline">धारा १ देखि १८ सम्मका आधिकारिक व्यवस्थाहरू हेर्न तलका शीर्षकमा क्लिक गर्नुहोस्।</span>
-                        </p>
-
-                        <div class="space-y-3" id="statuts-accordion">
-                            <!-- Item 1: Art 1, 3, 4 -->
-                            <div class="border border-slate-700 rounded-xl overflow-hidden bg-slate-900/60">
-                                <button type="button" onclick="toggleAccordion('acc-1')" class="w-full px-5 py-4 text-left flex justify-between items-center font-bold text-sm sm:text-base hover:bg-slate-800/80 transition">
-                                    <span>
-                                        <span class="text-amber-400 mr-2">Art. 1, 3 & 4</span>
-                                        <span class="fr-inline">Dénomination, Siège Social & Durée</span>
-                                        <span class="ne-inline">नाम, मुख्य कार्यालय र अवधि</span>
-                                    </span>
-                                    <i id="icon-acc-1" class="fa-solid fa-chevron-down text-slate-400 transition-transform"></i>
-                                </button>
-                                <div id="acc-1" class="px-5 pb-4 text-sm text-slate-300 space-y-2 border-t border-slate-800 pt-3">
-                                    <p class="fr-text"><strong>Dénomination (Art. 1) :</strong> Association Népalaise de Castelnaudary, régie par la Loi du 1er juillet 1901 et le Décret du 16 août 1901.</p>
-                                    <p class="fr-text"><strong>Siège Social (Art. 3) :</strong> 27 Rue André Gide, 11400 Castelnaudary.</p>
-                                    <p class="fr-text"><strong>Durée (Art. 4) :</strong> La durée de l'association est illimitée.</p>
-                                    <p class="ne-text font-nepali"><strong>नाम (धारा १) :</strong> Association Népalaise de Castelnaudary (१ जुलाई १९०१ को ऐन अन्तर्गत दर्ता)।</p>
-                                    <p class="ne-text font-nepali"><strong>कार्यालय (धारा ३) :</strong> 27 Rue André Gide, 11400 Castelnaudary, France।</p>
-                                    <p class="ne-text font-nepali"><strong>अवधि (धारा ४) :</strong> यस संस्थाको कार्यकाल असीमित रहनेछ।</p>
-                                </div>
-                            </div>
-
-                            <!-- Item 2: Art 8 & 9 -->
-                            <div class="border border-slate-700 rounded-xl overflow-hidden bg-slate-900/60">
-                                <button type="button" onclick="toggleAccordion('acc-2')" class="w-full px-5 py-4 text-left flex justify-between items-center font-bold text-sm sm:text-base hover:bg-slate-800/80 transition">
-                                    <span>
-                                        <span class="text-amber-400 mr-2">Art. 8 & 9</span>
-                                        <span class="fr-inline">Assemblées Générales (Ordinaire & Extraordinaire)</span>
-                                        <span class="ne-inline">साधारण सभा र विशेष साधारण सभा</span>
-                                    </span>
-                                    <i id="icon-acc-2" class="fa-solid fa-chevron-down text-slate-400 transition-transform"></i>
-                                </button>
-                                <div id="acc-2" class="hidden px-5 pb-4 text-sm text-slate-300 space-y-2 border-t border-slate-800 pt-3">
-                                    <p class="fr-text"><strong>Assemblée Générale Ordinaire (Art. 8) :</strong> Se réunit une fois par an. Elle entend le rapport moral du Président, le rapport d'activités, le rapport financier du Trésorier et vote les projets à venir. Décisions prises à la <strong>majorité simple</strong>.</p>
-                                    <p class="fr-text"><strong>Assemblée Générale Extraordinaire (Art. 9) :</strong> Convoquée pour modifier les statuts, décider de la dissolution ou statuer sur toute question exceptionnelle. Décisions adoptées à la <strong>majorité des deux tiers (2/3)</strong>.</p>
-                                    <p class="ne-text font-nepali"><strong>साधारण सभा (धारा ८) :</strong> वर्षमा एक पटक बस्दछ। यसमा अध्यक्षको वार्षिक प्रतिवेदन, कार्यप्रगति र कोषाध्यक्षको आर्थिक प्रतिवेदन प्रस्तुत गरी <strong>साधारण बहुमत</strong>बाट पारित गरिन्छ।</p>
-                                    <p class="ne-text font-nepali"><strong>विशेष साधारण सभा (धारा ९) :</strong> विधान संशोधन, संस्था विघटन वा विशेष विषयमा निर्णय लिन बोलाइन्छ। यसका निर्णयहरू <strong>दुई तिहाइ (२/३) बहुमत</strong>बाट पारित हुन्छन्।</p>
-                                </div>
-                            </div>
-
-                            <!-- Item 3: Art 14 & 15 -->
-                            <div class="border border-slate-700 rounded-xl overflow-hidden bg-slate-900/60">
-                                <button type="button" onclick="toggleAccordion('acc-3')" class="w-full px-5 py-4 text-left flex justify-between items-center font-bold text-sm sm:text-base hover:bg-slate-800/80 transition">
-                                    <span>
-                                        <span class="text-amber-400 mr-2">Art. 14 & 15</span>
-                                        <span class="fr-inline">Ressources & Comptabilité Transparente</span>
-                                        <span class="ne-inline">आर्थिक स्रोत र पारदर्शी लेखापालन</span>
-                                    </span>
-                                    <i id="icon-acc-3" class="fa-solid fa-chevron-down text-slate-400 transition-transform"></i>
-                                </button>
-                                <div id="acc-3" class="hidden px-5 pb-4 text-sm text-slate-300 space-y-2 border-t border-slate-800 pt-3">
-                                    <p class="fr-text"><strong>Ressources (Art. 14) :</strong> Cotisations des membres, dons et contributions volontaires, recettes provenant des manifestations organisées, subventions publiques, partenariats et mécénats, et toute autre ressource autorisée par la loi.</p>
-                                    <p class="fr-text"><strong>Comptabilité (Art. 15) :</strong> Une comptabilité transparente et régulière est tenue par le Trésorier et approuvée chaque année en Assemblée Générale Ordinaire.</p>
-                                    <p class="ne-text font-nepali"><strong>आर्थिक स्रोतहरू (धारा १४) :</strong> सदस्यता शुल्क, स्वेच्छिक दान तथा सहयोग, सांस्कृतिक कार्यक्रमबाट संकलित रकम, सरकारी अनुदान (Subventions), साझेदारी र कानुनले अनुमति दिएका अन्य स्रोतहरू।</p>
-                                    <p class="ne-text font-nepali"><strong>लेखापालन (धारा १५) :</strong> कोषाध्यक्षद्वारा नियमित र पारदर्शी हिसाबकिताब राखिन्छ र वार्षिक साधारण सभामा अनुमोदनका लागि पेश गरिन्छ।</p>
-                                </div>
-                            </div>
-
-                            <!-- Item 4: Art 16, 17 & 18 -->
-                            <div class="border border-slate-700 rounded-xl overflow-hidden bg-slate-900/60">
-                                <button type="button" onclick="toggleAccordion('acc-4')" class="w-full px-5 py-4 text-left flex justify-between items-center font-bold text-sm sm:text-base hover:bg-slate-800/80 transition">
-                                    <span>
-                                        <span class="text-amber-400 mr-2">Art. 16, 17 & 18</span>
-                                        <span class="fr-inline">Modification, Dissolution & Règlement Intérieur</span>
-                                        <span class="ne-inline">विधान संशोधन, विघटन र आन्तरिक नियमावली</span>
-                                    </span>
-                                    <i id="icon-acc-4" class="fa-solid fa-chevron-down text-slate-400 transition-transform"></i>
-                                </button>
-                                <div id="acc-4" class="hidden px-5 pb-4 text-sm text-slate-300 space-y-2 border-t border-slate-800 pt-3">
-                                    <p class="fr-text"><strong>Modification & Dissolution (Art. 16 & 17) :</strong> Toute modification des statuts ou dissolution requiert une Assemblée Générale Extraordinaire (majorité 2/3). En cas de dissolution, l'actif net sera attribué à une association poursuivant un but similaire ou d'intérêt général.</p>
-                                    <p class="fr-text"><strong>Règlement Intérieur (Art. 18) :</strong> Établi par le Bureau pour préciser les cotisations, modalités d'adhésion, fonctionnement, activités et discipline.</p>
-                                    <p class="ne-text font-nepali"><strong>संशोधन र विघटन (धारा १६ र १७) :</strong> विशेष साधारण सभाको २/३ बहुमतबाट मात्र विधान संशोधन वा विघटन गर्न सकिन्छ। विघटन भएमा बाँकी सम्पत्ति समान उद्देश्य भएको संस्थालाई हस्तान्तरण गरिनेछ।</p>
-                                    <p class="ne-text font-nepali"><strong>आन्तरिक नियमावली (धारा १८) :</strong> कार्यसमितिले सदस्यता शुल्क, कार्यविधि, गतिविधि र अनुशासन सम्बन्धी आन्तरिक नियमावली तयार पार्न सक्नेछ।</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SECTION 3: ADHÉSION / DEVENIR MEMBRE (ARTICLES 5, 6 & 7) -->
-    <section id="adhesion" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div class="text-center max-w-3xl mx-auto mb-14">
-            <span class="inline-block px-3.5 py-1 rounded-full bg-red-50 text-nepalRed text-xs font-bold uppercase tracking-wider mb-3 border border-red-100">
-                <span class="fr-inline">Articles 5, 6 & 7 des Statuts</span>
-                <span class="ne-inline">विधानको धारा ५, ६ र ७</span>
-            </span>
-            <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900">
-                <span class="fr-inline">Rejoindre l'Association</span>
-                <span class="ne-inline">संस्थाको सदस्यता लिनुहोस्</span>
-            </h2>
-            <p class="mt-3 text-slate-600 text-base fr-text">
-                Que vous soyez membre de la communauté népalaise ou ami du Népal à Castelnaudary et dans l'Aude, rejoignez notre aventure associative.
-            </p>
-            <p class="mt-3 text-slate-600 text-base ne-text font-nepali">
-                तपाईं कास्टेलनौडारी वा आसपासका क्षेत्रमा बसोबास गर्ने नेपाली हुनुहुन्छ वा नेपालप्रेमी मित्र हुनुहुन्छ भने आजै हाम्रो संस्थामा आबद्ध हुनुहोस्।
-            </p>
-        </div>
-
-        <div class="grid lg:grid-cols-12 gap-10 items-start">
-            <!-- Left: 3 Categories of Members (Article 5) & Admission Conditions (Article 6) -->
-            <div class="lg:col-span-6 space-y-6">
-                <h3 class="text-xl font-bold text-slate-900">
-                    <span class="fr-inline">Catégories de Membres (Article 5)</span>
-                    <span class="ne-inline">सदस्यताका प्रकारहरू (धारा ५)</span>
-                </h3>
-
-                <div class="space-y-4">
-                    <!-- Membres Actifs -->
-                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex gap-4">
-                        <div class="w-11 h-11 rounded-xl bg-nepalRed text-white flex items-center justify-center shrink-0 font-bold">
-                            <i class="fa-solid fa-star"></i>
-                        </div>
-                        <div>
-                            <h4 class="font-bold text-slate-900">
-                                <span class="fr-inline">1. Membres Actifs</span>
-                                <span class="ne-inline">१. सक्रिय सदस्य (Membres Actifs)</span>
-                            </h4>
-                            <p class="text-sm text-slate-600 mt-1 fr-text">Les personnes participant régulièrement aux activités de l'association et à jour de leur cotisation annuelle.</p>
-                            <p class="text-sm text-slate-600 mt-1 ne-text font-nepali">संस्थाका गतिविधिहरूमा नियमित रूपमा सहभागी हुने र वार्षिक सदस्यता शुल्क बुझाएका सदस्यहरू।</p>
-                        </div>
-                    </div>
-
-                    <!-- Membres Adhérents -->
-                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex gap-4">
-                        <div class="w-11 h-11 rounded-xl bg-nepalBlue text-white flex items-center justify-center shrink-0 font-bold">
-                            <i class="fa-solid fa-users"></i>
-                        </div>
-                        <div>
-                            <h4 class="font-bold text-slate-900">
-                                <span class="fr-inline">2. Membres Adhérents</span>
-                                <span class="ne-inline">२. साधारण सदस्य (Membres Adhérents)</span>
-                            </h4>
-                            <p class="text-sm text-slate-600 mt-1 fr-text">Les personnes ayant adhéré à l'association, soutenant ses objectifs et à jour de leur cotisation.</p>
-                            <p class="text-sm text-slate-600 mt-1 ne-text font-nepali">संस्थाको विधान स्वीकार गरी सदस्यता लिएका र वार्षिक शुल्क अद्यावधिक गरेका सदस्यहरू।</p>
-                        </div>
-                    </div>
-
-                    <!-- Membres d'Honneur -->
-                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex gap-4">
-                        <div class="w-11 h-11 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0 font-bold">
-                            <i class="fa-solid fa-award"></i>
-                        </div>
-                        <div>
-                            <h4 class="font-bold text-slate-900">
-                                <span class="fr-inline">3. Membres d'Honneur</span>
-                                <span class="ne-inline">३. मानार्थ सदस्य (Membres d'Honneur)</span>
-                            </h4>
-                            <p class="text-sm text-slate-600 mt-1 fr-text">Personnes ayant rendu des services particuliers à l'association. Elles peuvent être dispensées de cotisation sur décision du Bureau.</p>
-                            <p class="text-sm text-slate-600 mt-1 ne-text font-nepali">संस्थालाई विशेष योगदान पुर्‍याउने व्यक्तित्वहरू। कार्यसमितिको निर्णयमा उहाँहरूलाई सदस्यता शुल्क छुट हुन सक्नेछ।</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Conditions d'admission (Article 6) -->
-                <div class="bg-blue-50/80 border border-blue-100 rounded-2xl p-5">
-                    <h4 class="font-bold text-nepalBlue text-sm uppercase tracking-wider mb-2">
-                        <i class="fa-solid fa-clipboard-check mr-1.5"></i>
-                        <span class="fr-inline">Conditions d'Admission (Article 6)</span>
-                        <span class="ne-inline">सदस्यता प्राप्त गर्ने प्रक्रिया (धारा ६)</span>
-                    </h4>
-                    <ul class="text-sm text-slate-700 space-y-1.5 fr-text">
-                        <li>• Remplir le bulletin d'adhésion ;</li>
-                        <li>• Accepter les présents statuts ainsi que le règlement intérieur ;</li>
-                        <li>• S'acquitter de la cotisation annuelle fixée par l'Assemblée Générale.</li>
-                    </ul>
-                    <ul class="text-sm text-slate-700 space-y-1.5 ne-text font-nepali">
-                        <li>• सदस्यता आवेदन फारम भर्ने ;</li>
-                        <li>• संस्थाको विधान तथा आन्तरिक नियमावली स्वीकार गर्ने ;</li>
-                        <li>• साधारण सभाले तोकेको वार्षिक सदस्यता शुल्क बुझाउने।</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- Right: Interactive Bulletin d'Adhésion Form -->
-            <div class="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-8 shadow-lg border border-slate-200">
-                <h3 class="text-xl font-bold text-slate-900 mb-1">
-                    <span class="fr-inline">Bulletin d'Adhésion en Ligne</span>
-                    <span class="ne-inline">अनलाइन सदस्यता फारम</span>
-                </h3>
-                <p class="text-xs text-slate-500 mb-6">
-                    <span class="fr-inline">Remplissez ce formulaire pour soumettre votre demande d'adhésion au Bureau.</span>
-                    <span class="ne-inline">आफ्नो सदस्यता आवेदन कार्यसमिति समक्ष पठाउन तलको विवरण भर्नुहोस्।</span>
-                </p>
-
-                <form id="membership-form" onsubmit="handleMembershipSubmit(event)" class="space-y-4">
-                    <div class="grid sm:grid-cols-2 gap-4">
-                        <div>
-                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">
-                                <span class="fr-inline">Prénom *</span><span class="ne-inline">नाम *</span>
-                            </label>
-                            <input type="text" id="mem-prenom" required placeholder="Ex: Sita / Jean" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-nepalBlue focus:border-nepalBlue outline-none text-sm">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">
-                                <span class="fr-inline">Nom *</span><span class="ne-inline">थर *</span>
-                            </label>
-                            <input type="text" id="mem-nom" required placeholder="Ex: Gurung / Dupont" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-nepalBlue focus:border-nepalBlue outline-none text-sm">
-                        </div>
-                    </div>
-
-                    <div class="grid sm:grid-cols-2 gap-4">
-                        <div>
-                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">
-                                <span class="fr-inline">Téléphone *</span><span class="ne-inline">फोन नम्बर *</span>
-                            </label>
-                            <input type="tel" id="mem-tel" required placeholder="06 00 00 00 00" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-nepalBlue focus:border-nepalBlue outline-none text-sm">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">
-                                <span class="fr-inline">Email *</span><span class="ne-inline">इमेल *</span>
-                            </label>
-                            <input type="email" id="mem-email" required placeholder="votre@email.fr" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-nepalBlue focus:border-nepalBlue outline-none text-sm">
-                        </div>
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">
-                            <span class="fr-inline">Adresse Postale *</span><span class="ne-inline">ठेगाना *</span>
-                        </label>
-                        <input type="text" id="mem-adresse" required placeholder="Rue, Code Postal, Ville (ex: 11400 Castelnaudary)" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-nepalBlue focus:border-nepalBlue outline-none text-sm">
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">
-                            <span class="fr-inline">Qualité souhaitée (Article 5) *</span>
-                            <span class="ne-inline">सदस्यताको प्रकार (धारा ५) *</span>
-                        </label>
-                        <select id="mem-type" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-nepalBlue focus:border-nepalBlue outline-none text-sm bg-white">
-                            <option value="Membre Actif">Membre Actif / सक्रिय सदस्य</option>
-                            <option value="Membre Adhérent">Membre Adhérent / साधारण सदस्य</option>
-                        </select>
-                    </div>
-
-                    <div class="pt-1">
-                        <label class="flex items-start gap-2.5 cursor-pointer">
-                            <input type="checkbox" required class="mt-1 rounded text-nepalBlue focus:ring-nepalBlue">
-                            <span class="text-xs text-slate-600 leading-relaxed fr-inline">
-                                Je déclare accepter les présents statuts ainsi que le règlement intérieur de l'Association Népalaise de Castelnaudary (Article 6).
-                            </span>
-                            <span class="text-xs text-slate-600 leading-relaxed ne-inline font-nepali">
-                                म Association Népalaise de Castelnaudary को विधान तथा आन्तरिक नियमावली पूर्ण रूपमा स्वीकार गर्दछु (धारा ६)।
-                            </span>
-                        </label>
-                    </div>
-
-                    <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-nepalBlue hover:bg-blue-900 text-white font-bold shadow-md transition flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-paper-plane"></i>
-                        <span class="fr-inline">Envoyer mon Bulletin d'Adhésion</span>
-                        <span class="ne-inline">सदस्यता आवेदन पठाउनुहोस्</span>
-                    </button>
-                </form>
-            </div>
-        </div>
-    </section>
-
-    <!-- SECTION 4: GALERIE PHOTOS DU NÉPAL -->
-    <section id="galerie" class="py-20 bg-slate-100 px-4 sm:px-6 lg:px-8 border-y border-slate-200">
-        <div class="max-w-7xl mx-auto">
-            <div class="text-center max-w-3xl mx-auto mb-14">
-                <span class="inline-block px-3.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold uppercase tracking-wider mb-3">
-                    <span class="fr-inline">Patrimoine & Beauté du Népal</span>
-                    <span class="ne-inline">नेपालको प्राकृतिक सौन्दर्य र सम्पदा</span>
+                <span class="inline-block px-3.5 py-1 rounded-full bg-red-50 text-nepalRed text-xs font-bold uppercase tracking-wider mb-3 border border-red-100">
+                    <span class="fr-inline">Gouvernance & Cadre Légal</span>
+                    <span class="ne-inline font-nepali">संचालन समिति र कानुनी व्यवस्था</span>
                 </span>
                 <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900">
-                    <span class="fr-inline">Découvrir le Népal en Images</span>
-                    <span class="ne-inline">तस्बिरमा सुन्दर नेपाल</span>
+                    <span class="fr-inline">Bureau Exécutif & Statuts</span>
+                    <span class="ne-inline font-nepali">कार्यसमिति र विधान विवरण</span>
                 </h2>
-                <p class="mt-3 text-slate-600 text-base fr-text">
-                    beauté of Himalaya aux temples millénaires de la vallée de Katmandou : un aperçu de notre héritage culturel.
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="rounded-2xl bg-slate-50 border border-slate-200 p-6 card-hover">
+                    <div class="text-xs font-bold uppercase tracking-wider text-nepalBlue mb-1">
+                        <span class="fr-inline">Président</span><span class="ne-inline font-nepali">अध्यक्ष</span>
+                    </div>
+                    <div class="text-lg font-bold text-slate-900">Ganga Ram Ghale</div>
+                    <p class="text-xs text-slate-500 mt-1 fr-text">Représentation légale et direction générale.</p>
+                    <p class="text-xs text-slate-500 mt-1 ne-text font-nepali">कानुनी प्रतिनिधित्व तथा संस्थाको नेतृत्व।</p>
+                </div>
+
+                <div class="rounded-2xl bg-slate-50 border border-slate-200 p-6 card-hover">
+                    <div class="text-xs font-bold uppercase tracking-wider text-nepalRed mb-1">
+                        <span class="fr-inline">Siège Social (Article 3)</span><span class="ne-inline font-nepali">केन्द्रीय कार्यालय (धारा ३)</span>
+                    </div>
+                    <div class="text-lg font-bold text-slate-900">Castelnaudary (11400)</div>
+                    <p class="text-xs text-slate-500 mt-1">27 Rue André Gide, 11400 Castelnaudary, France</p>
+                </div>
+
+                <div class="rounded-2xl bg-slate-50 border border-slate-200 p-6 card-hover">
+                    <div class="text-xs font-bold uppercase tracking-wider text-saffronGold mb-1">
+                        <span class="fr-inline">Durée & Statut (Article 4)</span><span class="ne-inline font-nepali">अवधि र स्वरूप (धारा ४)</span>
+                    </div>
+                    <div class="text-lg font-bold text-slate-900">Loi 1901 • Durée illimitée</div>
+                    <p class="text-xs text-slate-500 mt-1 fr-text">Fondée en 2026.</p>
+                    <p class="text-xs text-slate-500 mt-1 ne-text font-nepali">स्थापना सन् २०२६ • असीमित अवधि।</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: DEMANDE D'ADHÉSION -->
+    <section id="adhesion" class="py-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+        <div class="bg-white rounded-3xl p-8 sm:p-10 shadow-sm border border-slate-200">
+            <div class="text-center mb-8">
+                <h2 class="font-display text-3xl font-bold text-slate-900">
+                    <span class="fr-inline">Demande d'Adhésion</span>
+                    <span class="ne-inline font-nepali">सदस्यता आवेदन फारम</span>
+                </h2>
+                <p class="text-slate-600 mt-2 text-sm fr-text">
+                    Remplissez ce formulaire pour manifester votre intérêt à rejoindre l'association.
                 </p>
-                <p class="mt-3 text-slate-600 text-base ne-text font-nepali">
-                    सगरमाथा र अन्नपूर्णका हिमशृङ्खलादेखि काठमाडौँ उपत्यकाका ऐतिहासिक मठमन्दिर र स्तूपाहरूसम्म — हाम्रो गौरवशाली सम्पदाको झलक।
+                <p class="text-slate-600 mt-2 text-sm ne-text font-nepali">
+                    संस्थामा आबद्ध हुन इच्छुक हुनुहुन्छ भने तलको फारम भर्नुहोस्।
                 </p>
             </div>
 
-            <!-- Responsive Photo Gallery Grid -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Photo 1:<!-- SECTION: NOTRE GALERIE COMMUNAUTAIRE -->
-<section id="galerie" class="py-20 px-4 sm:px-6 lg:px-8 bg-slate-100/80 border-t border-slate-200">
-    <div class="max-w-7xl mx-auto">
-        <div class="text-center max-w-3xl mx-auto mb-12">
-            <span class="inline-block px-3.5 py-1 rounded-full bg-amber-50 text-saffronGold text-xs font-bold uppercase tracking-wider mb-3 border border-amber-200">
-                <span class="fr-inline">Moments & Traditions</span>
-                <span class="ne-inline">संस्मरण र परम्परा</span>
-            </span>
-            <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900">
-                <span class="fr-inline">Galerie de l'Association</span>
-                <span class="ne-inline font-nepali">समुदायको फोटो ग्यालरी</span>
-            </h2>
-            <p class="mt-3 text-slate-600 text-sm sm:text-base fr-text">
-                Nos célébrations, rencontres et moments de partage culturel à Castelnaudary. Cliquez sur une photo pour l'agrandir.
-            </p>
-            <p class="mt-3 text-slate-600 text-sm sm:text-base ne-text font-nepali">
-                कास्टेलनौडारीमा मनाइएका चाडपर्व, भेटघाट र सांस्कृतिक कार्यक्रमका झलकहरू। ठूलो गरी हेर्न फोटोमा क्लिक गर्नुहोस्।
-            </p>
+            <form id="membership-form" class="space-y-5">
+                <div class="grid sm:grid-cols-2 gap-5">
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1.5">
+                            <span class="fr-inline">Nom complet *</span><span class="ne-inline font-nepali">पूरा नाम *</span>
+                        </label>
+                        <input type="text" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-nepalBlue focus:border-nepalBlue outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1.5">
+                            <span class="fr-inline">Téléphone *</span><span class="ne-inline font-nepali">फोन नम्बर *</span>
+                        </label>
+                        <input type="tel" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-nepalBlue focus:border-nepalBlue outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-1.5">
+                        <span class="fr-inline">Adresse e-mail *</span><span class="ne-inline font-nepali">इमेल ठेगाना *</span>
+                    </label>
+                    <input type="email" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-nepalBlue focus:border-nepalBlue outline-none">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-1.5">
+                        <span class="fr-inline">Message / Motivation</span><span class="ne-inline font-nepali">सन्देश / जिज्ञासा</span>
+                    </label>
+                    <textarea rows="3" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-nepalBlue focus:border-nepalBlue outline-none"></textarea>
+                </div>
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-nepalBlue hover:bg-blue-900 text-white font-bold transition shadow">
+                    <span class="fr-inline">Envoyer la demande</span><span class="ne-inline font-nepali">आवेदन पठाउनुहोस्</span>
+                </button>
+                <p id="form-feedback" class="hidden text-sm font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-center"></p>
+            </form>
         </div>
+    </section>
 
-        <!-- Photo Grid -->
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-
-            <!-- Photo 1: ANC.jpg (Grand rassemblement communautaire) -->
-            <div onclick="openLightbox('images/ANC.jpg', 'Grand rassemblement communautaire à Castelnaudary', 'कास्टेलनौडारीमा बृहत् सामुदायिक भेटघाट')"
-                 class="lg:col-span-2 group relative rounded-2xl overflow-hidden shadow-md bg-slate-900 aspect-[16/10] cursor-pointer">
-                <img src="images/ANC.jpg"
-                     onerror="this.src='https://placehold.co/1000x625/003893/FFFFFF?text=ANC.jpg'"
-                     alt="Rassemblement de l'Association Népalaise de Castelnaudary"
-                     class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-500">
-                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-6 text-white">
-                    <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">
-                        <span class="fr-inline">Communauté • Castelnaudary</span>
-                        <span class="ne-inline">समुदाय • कास्टेलनौडारी</span>
-                    </span>
-                    <h3 class="font-bold text-lg sm:text-xl mt-0.5">
-                        <span class="fr-inline">Grand rassemblement communautaire</span>
-                        <span class="ne-inline font-nepali">बृहत् सामुदायिक भेटघाट तथा उत्सव</span>
-                    </h3>
-                </div>
+    <!-- SECTION 4: GALERIE DE L'ASSOCIATION -->
+    <section id="galerie" class="py-20 px-4 sm:px-6 lg:px-8 bg-slate-100/80 border-t border-slate-200">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-amber-50 text-saffronGold text-xs font-bold uppercase tracking-wider mb-3 border border-amber-200">
+                    <span class="fr-inline">Moments & Traditions</span>
+                    <span class="ne-inline font-nepali">संस्मरण र परम्परा</span>
+                </span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900">
+                    <span class="fr-inline">Galerie de l'Association</span>
+                    <span class="ne-inline font-nepali">समुदायको फोटो ग्यालरी</span>
+                </h2>
+                <p class="mt-3 text-slate-600 text-sm sm:text-base fr-text">
+                    Nos célébrations, rencontres et moments de partage culturel à Castelnaudary. Cliquez sur une photo pour l'agrandir.
+                </p>
+                <p class="mt-3 text-slate-600 text-sm sm:text-base ne-text font-nepali">
+                    कास्टेलनौडारीमा मनाइएका चाडपर्व, भेटघाट र सांस्कृतिक कार्यक्रमका झलकहरू। ठूलो गरी हेर्न फोटोमा क्लिक गर्नुहोस्।
+                </p>
             </div>
 
-            <!-- Photo 2: 5.jpg (Tenues traditionnelles dans le parc) -->
-            <div onclick="openLightbox('images/5.jpg', 'Élégance en tenues traditionnelles népalaises', 'परम्परागत नेपाली पहिरनमा सामूहिक तस्बिर')"
-                 class="group relative rounded-2xl overflow-hidden shadow-md bg-slate-900 aspect-[4/3] lg:aspect-auto cursor-pointer">
-                <img src="images/5.jpg"
-                     onerror="this.src='https://placehold.co/800x600/DC143C/FFFFFF?text=5.jpg'"
-                     alt="Femmes en tenues traditionnelles népalaises dans un parc"
-                     class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500">
-                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-5 text-white">
-                    <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">
-                        <span class="fr-inline">Culture & Tradition</span>
-                        <span class="ne-inline">संस्कृति र परम्परा</span>
-                    </span>
-                    <h3 class="font-bold text-lg mt-0.5">
-                        <span class="fr-inline">Tenues traditionnelles au parc</span>
-                        <span class="ne-inline font-nepali">परम्परागत पहिरनमा आत्मीय भेट</span>
-                    </h3>
-                </div>
-            </div>
-
-            <!-- Photo 3: ANC2.jpg (Célébration festive en salle) -->
-            <div onclick="openLightbox('images/ANC2.jpg', 'Célébration festive et fraternelle', 'सांस्कृतिक तथा पारिवारिक समारोह')"
-                 class="group relative rounded-2xl overflow-hidden shadow-md bg-slate-900 aspect-[4/3] cursor-pointer">
-                <img src="images/ANC2.jpg"
-                     onerror="this.src='https://placehold.co/800x600/002395/FFFFFF?text=ANC2.jpg'"
-                     alt="Célébration festive des membres de l'association"
-                     class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-500">
-                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-5 text-white">
-                    <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">
-                        <span class="fr-inline">Fêtes Népalaises</span>
-                        <span class="ne-inline">नेपाली चाडपर्व</span>
-                    </span>
-                    <h3 class="font-bold text-lg mt-0.5">
-                        <span class="fr-inline">Célébration festive en communauté</span>
-                        <span class="ne-inline font-nepali">सांस्कृतिक समारोहको झलक</span>
-                    </h3>
-                </div>
-            </div>
-
-            <!-- Photo 4: anc4.jpg (Rencontre en plein air) -->
-            <div onclick="openLightbox('images/anc4.jpg', 'Des gens beaux et authentiques', 'सुन्दर र आत्मीय समुदाय')"
-                 class="group relative rounded-2xl overflow-hidden shadow-md bg-slate-900 aspect-[4/3] cursor-pointer">
-                <img src="images/anc4.jpg"
-                     onerror="this.src='https://placehold.co/800x600/D97706/FFFFFF?text=anc4.jpg'"
-                     alt="Membres de la communauté népalaise en plein air"
-                     class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500">
-                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-5 text-white">
-                    <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">
-                        <span class="fr-inline">Convivialité</span>
-                        <span class="ne-inline">सद्भाव र एकता</span>
-                    </span>
-                    <h3 class="font-bold text-lg mt-0.5">
-                        <span class="fr-inline">Des gens beaux et authentiques</span>
-                        <span class="ne-inline font-nepali">सुन्दर र आत्मीय मानिसहरू</span>
-                    </h3>
-                </div>
-            </div>
-
-            <!-- Photo 5: 6.jpg (Soirée conviviale sous les lumières) -->
-            <div onclick="openLightbox('images/6.jpg', 'Soirée conviviale et chaleureuse', 'रमाइलो साँझको सामूहिक भेटघाट')"
-                 class="group relative rounded-2xl overflow-hidden shadow-md bg-slate-900 aspect-[4/3] cursor-pointer">
-                <img src="images/6.jpg"
-                     onerror="this.src='https://placehold.co/800x600/0F172A/FFFFFF?text=6.jpg'"
-                     alt="Soirée conviviale entre membres de l'association"
-                     class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-500">
-                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-5 text-white">
-                    <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">
-                        <span class="fr-inline">Partage</span>
-                        <span class="ne-inline">आत्मीयता</span>
-                    </span>
-                    <h3 class="font-bold text-lg mt-0.5">
-                        <span class="fr-inline">Soirée conviviale et chaleureuse</span>
-                        <span class="ne-inline font-nepali">रमाइलो साँझको भेटघाट</span>
-                    </h3>
-                </div>
-            </div>
-
-        </div>
-    </div>
-</section>
-
-<!-- LIGHTBOX MODAL (फोटो क्लिक गर्दा पूरा साइजमा खुल्ने पप-अप) -->
-<div id="lightbox-modal" onclick="closeLightbox()" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="relative max-w-4xl w-full bg-slate-900 rounded-2xl overflow-hidden shadow-2xl border border-slate-700" onclick="event.stopPropagation()">
-        <button type="button" onclick="closeLightbox()" aria-label="Fermer"
-                class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-black/65 hover:bg-nepalRed text-white flex items-center justify-center transition">
-            <i class="fa-solid fa-xmark text-lg"></i>
-        </button>
-        <img id="lightbox-img" src="" alt="" class="w-full max-h-[78vh] object-contain bg-black">
-        <div class="p-4 sm:p-5 bg-slate-900 text-white flex justify-between items-center">
-            <p id="lightbox-caption" class="text-base sm:text-lg font-semibold"></p>
-        </div>
-    </div>
-</div>
-
-<script>
-    function openLightbox(src, titleFr, titleNe) {
-        const modal = document.getElementById('lightbox-modal');
-        const img = document.getElementById('lightbox-img');
-        const caption = document.getElementById('lightbox-caption');
-        const isNepali = document.body.classList.contains('lang-ne');
-
-        img.src = src;
-        img.alt = isNepali ? titleNe : titleFr;
-        caption.textContent = isNepali ? titleNe : titleFr;
-        caption.className = isNepali
-            ? 'text-base sm:text-lg font-semibold font-nepali'
-            : 'text-base sm:text-lg font-semibold';
-
-        modal.classList.remove('hidden');
-        document.body.style.overflow = 'hidden';
-    }
-
-    function closeLightbox() {
-        const modal = document.getElementById('lightbox-modal');
-        modal.classList.add('hidden');
-        document.body.style.overflow = '';
-    }
-
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') closeLightbox();
-    });
-</script>
-                </div>
-
-                <!-- Photo 2:  -->
-                <div onclick="openLightbox('https://images.unsplash.com/photo-1585016495481-91613a3ab1bc?auto=format&fit=crop&w=1400&q=85', 'Grand Stupa de Boudhanath, Katmandou', 'बौद्धनाथ स्तूपा, काठमाडौँ')" 
-                     class="group relative rounded-2xl overflow-hidden shadow-md bg-slate-900 aspect-[4/3] cursor-pointer">
-                    <img src="https://images.unsplash.com/photo-1585016495481-91613a3ab1bc?auto=format&fit=crop&w=800&q=80" 
-                         onerror="this.src='https://placehold.co/800x600/DC143C/FFFFFF?text=Boudhanath+Stupa+Kathmandu'"
-                         alt="Stupa de Boudhanath à Katmandou" 
-                         class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-5 text-white">
-                        <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">Nature</span>
-                        <h3 class="font-bold text-lg">
-                            <span class="fr-inline"></span>
-                            <span class="ne-inline"></span>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Photo 1: ANC.jpg -->
+                <div onclick="openLightbox('images/ANC.jpg', 'https://placehold.co/1200x750/003893/FFFFFF?text=Rassemblement+Communautaire+(ANC.jpg)', 'Grand rassemblement communautaire à Castelnaudary', 'कास्टेलनौडारीमा बृहत् सामुदायिक भेटघाट')"
+                     class="lg:col-span-2 group relative rounded-2xl overflow-hidden shadow-md bg-slate-900 aspect-[16/10] cursor-pointer">
+                    <img src="images/ANC.jpg"
+                         onerror="this.onerror=null; this.src='https://placehold.co/1000x625/003893/FFFFFF?text=images%2FANC.jpg';"
+                         alt="Rassemblement de l'Association Népalaise de Castelnaudary"
+                         class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-6 text-white">
+                        <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">
+                            <span class="fr-inline">Communauté • Castelnaudary</span>
+                            <span class="ne-inline font-nepali">समुदाय • कास्टेलनौडारी</span>
+                        </span>
+                        <h3 class="font-bold text-lg sm:text-xl mt-0.5">
+                            <span class="fr-inline">Grand rassemblement communautaire</span>
+                            <span class="ne-inline font-nepali">बृहत् सामुदायिक भेटघाट तथा उत्सव</span>
                         </h3>
                     </div>
                 </div>
 
-                <!-- Photo 3:  / Pagoda Architecture -->
-                <div onclick="openLightbox('https://images.unsplash.com/photo-1605640840605-14ac1855827b?auto=format&fit=crop&w=1400&q=85', 'Architecture Pagode & Place Durbar de Bhaktapur', 'भक्तपुर दरबार क्षेत्र र प्यागोडा शैली')" 
-                     class="group relative rounded-2xl overflow-hidden shadow-md bg-slate-900 aspect-[4/3] cursor-pointer">
-                    <img src="https://images.unsplash.com/photo-1605640840605-14ac1855827b?auto=format&fit=crop&w=800&q=80" 
-                         onerror="this.src='https://placehold.co/800x600/D97706/FFFFFF?text=Bhaktapur+Temple+Nepal'"
-                         alt="Temples de Bhaktapur au Népal" 
-                         class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                <!-- Photo 2: 5.jpg -->
+                <div onclick="openLightbox('images/5.jpg', 'https://placehold.co/800x1000/DC143C/FFFFFF?text=Tenues+Traditionnelles+(5.jpg)', 'Élégance en tenues traditionnelles népalaises', 'परम्परागत नेपाली पहिरनमा सामूहिक तस्बिर')"
+                     class="group relative rounded-2xl overflow-hidden shadow-md bg-slate-900 aspect-[4/3] lg:aspect-auto cursor-pointer">
+                    <img src="images/5.jpg"
+                         onerror="this.onerror=null; this.src='https://placehold.co/800x600/DC143C/FFFFFF?text=images%2F5.jpg';"
+                         alt="Femmes en tenues traditionnelles népalaises dans un parc"
+                         class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-5 text-white">
-                        <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">Tradition & Art</span>
-                        <h3 class="font-bold text-lg">
-                            <span class="fr-inline"></span>
-                            <span class="ne-inline"></span>
+                        <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">
+                            <span class="fr-inline">Culture & Tradition</span>
+                            <span class="ne-inline font-nepali">संस्कृति र परम्परा</span>
+                        </span>
+                        <h3 class="font-bold text-lg mt-0.5">
+                            <span class="fr-inline">Tenues traditionnelles au parc</span>
+                            <span class="ne-inline font-nepali">परम्परागत पहिरनमा आत्मीय भेट</span>
                         </h3>
                     </div>
                 </div>
 
-                <!-- Photo 4: Pokhara Phewa Lake & Machhapuchhre -->
-                <div onclick="openLightbox('https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1400&q=85', 'Chaîne des Annapurnas & Pokhara', 'अन्नपूर्ण हिमशृङ्खला र पोखरा')" 
+                <!-- Photo 3: ANC2.jpg -->
+                <div onclick="openLightbox('images/ANC2.jpg', 'https://placehold.co/1000x750/002395/FFFFFF?text=Celebration+Festive+(ANC2.jpg)', 'Célébration festive et fraternelle', 'सांस्कृतिक तथा पारिवारिक समारोह')"
                      class="group relative rounded-2xl overflow-hidden shadow-md bg-slate-900 aspect-[4/3] cursor-pointer">
-                    <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=800&q=80" 
-                         onerror="this.src='https://placehold.co/800x600/0284C7/FFFFFF?text=Annapurna+Pokhara+Nepal'"
-                         alt="Chaîne de l'Annapurna au Népal" 
-                         class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    <img src="images/ANC2.jpg"
+                         onerror="this.onerror=null; this.src='https://placehold.co/800x600/002395/FFFFFF?text=images%2FANC2.jpg';"
+                         alt="Célébration festive des membres de l'association"
+                         class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-500">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-5 text-white">
-                        <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">Himalayas</span>
-                        <h3 class="font-bold text-lg">
-                            <span class="fr-inline">Massif de l'himalaya</span>
-                            <span class="ne-inline">हिमशृङ्खला</span>
+                        <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">
+                            <span class="fr-inline">Fêtes Népalaises</span>
+                            <span class="ne-inline font-nepali">नेपाली चाडपर्व</span>
+                        </span>
+                        <h3 class="font-bold text-lg mt-0.5">
+                            <span class="fr-inline">Célébration festive en communauté</span>
+                            <span class="ne-inline font-nepali">सांस्कृतिक समारोहको झलक</span>
                         </h3>
                     </div>
                 </div>
 
-                <!-- Photo 5: Prayer Flags in the Mountains -->
-                <div onclick="openLightbox('https://images.unsplash.com/photo-1526772662000-3f88f10405ff?auto=format&fit=crop&w=1400&q=85', 'Drapeaux de Prières Népalais dans les Cols Himalayens', 'हिमाली भञ्ज्याङमा लुङ्दार (प्रार्थना झण्डा)')" 
+                <!-- Photo 4: anc4.jpg -->
+                <div onclick="openLightbox('images/anc4.jpg', 'https://placehold.co/1000x750/D97706/FFFFFF?text=Rencontre+Conviviale+(anc4.jpg)', 'Des gens beaux et authentiques', 'सुन्दर र आत्मीय समुदाय')"
                      class="group relative rounded-2xl overflow-hidden shadow-md bg-slate-900 aspect-[4/3] cursor-pointer">
-                    <img src="https://images.unsplash.com/photo-1526772662000-3f88f10405ff?auto=format&fit=crop&w=800&q=80" 
-                         onerror="this.src='https://placehold.co/800x600/0F172A/FFFFFF?text=Nepal+Prayer+Flags'"
-                         alt="Drapeaux de prières au Népal" 
-                         class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    <img src="images/anc4.jpg"
+                         onerror="this.onerror=null; this.src='https://placehold.co/800x600/D97706/FFFFFF?text=images%2Fanc4.jpg';"
+                         alt="Membres de la communauté népalaise en plein air"
+                         class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-5 text-white">
-                        <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">Spiritualité</span>
-                        <h3 class="font-bold text-lg">
-                            <span class="fr-inline"></span>
-                            <span class="ne-inline">हिमाली संस्कृति</span>
+                        <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">
+                            <span class="fr-inline">Convivialité</span>
+                            <span class="ne-inline font-nepali">सद्भाव र एकता</span>
+                        </span>
+                        <h3 class="font-bold text-lg mt-0.5">
+                            <span class="fr-inline">Des gens beaux et authentiques</span>
+                            <span class="ne-inline font-nepali">सुन्दर र आत्मीय मानिसहरू</span>
                         </h3>
                     </div>
                 </div>
 
-                <!-- Photo 6: Swayambhunath / Kathmandu Valley -->
-                <div onclick="openLightbox('https://images.unsplash.com/photo-1558799401-1dcba79834c2?auto=format&fit=crop&w=1400&q=85', 'Vallée de Katmandou & Swayambhunath', 'स्वयम्भूनाथ र काठमाडौँ उपत्यका')" 
+                <!-- Photo 5: 6.jpg -->
+                <div onclick="openLightbox('images/6.jpg', 'https://placehold.co/1000x750/0F172A/FFFFFF?text=Soiree+Chaleureuse+(6.jpg)', 'Soirée conviviale et chaleureuse', 'रमाइलो साँझको सामूहिक भेटघाट')"
                      class="group relative rounded-2xl overflow-hidden shadow-md bg-slate-900 aspect-[4/3] cursor-pointer">
-                    <img src="https://images.unsplash.com/photo-1558799401-1dcba79834c2?auto=format&fit=crop&w=800&q=80" 
-                         onerror="this.src='https://placehold.co/800x600/003893/FFFFFF?text=Kathmandu+Valley+Nepal'"
-                         alt="Vallée de Katmandou au Népal" 
-                         class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    <img src="images/6.jpg"
+                         onerror="this.onerror=null; this.src='https://placehold.co/800x600/0F172A/FFFFFF?text=images%2F6.jpg';"
+                         alt="Soirée conviviale entre membres de l'association"
+                         class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-500">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-5 text-white">
-                        <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">Culture</span>
-                        <h3 class="font-bold text-lg">
-                            <span class="fr-inline">Vallée de Katmandou</span>
-                            <span class="ne-inline">काठमाडौँ उपत्यका</span>
+                        <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">
+                            <span class="fr-inline">Partage</span>
+                            <span class="ne-inline font-nepali">आत्मीयता</span>
+                        </span>
+                        <h3 class="font-bold text-lg mt-0.5">
+                            <span class="fr-inline">Soirée conviviale et chaleureuse</span>
+                            <span class="ne-inline font-nepali">रमाइलो साँझको भेटघाट</span>
                         </h3>
                     </div>
                 </div>
@@ -1187,381 +727,122 @@
         </div>
     </section>
 
-    <!-- SECTION 5: CONTACT & SIÈGE SOCIAL -->
-    <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div class="grid lg:grid-cols-12 gap-10">
-            <!-- Contact Details Card -->
-            <div class="lg:col-span-5 space-y-6">
-                <div>
-                    <span class="inline-block px-3.5 py-1 rounded-full bg-blue-50 text-nepalBlue text-xs font-bold uppercase tracking-wider mb-3 border border-blue-100">
-                        <span class="fr-inline">Nous Contacter</span>
-                        <span class="ne-inline">सम्पर्क विवरण</span>
-                    </span>
-                    <h2 class="font-display text-3xl font-bold text-slate-900">
-                        <span class="fr-inline">Siège Social & Permanence</span>
-                        <span class="ne-inline">मुख्य कार्यालय र सम्पर्क</span>
-                    </h2>
-                    <p class="mt-2 text-sm text-slate-600 fr-text">
-                        Pour toute demande d'information, partenariat institutionnel, accompagnement ou adhésion, contactez directement le Président et le Bureau.
-                    </p>
-                    <p class="mt-2 text-sm text-slate-600 ne-text font-nepali">
-                        कुनै पनि जानकारी, संस्थागत सहकार्य, प्रशासनिक सहयोग वा सदस्यताका लागि अध्यक्ष तथा कार्यसमितिसँग सिधै सम्पर्क गर्नुहोस्।
-                    </p>
-                </div>
-
-                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-5">
-                    <!-- President -->
-                    <div class="flex items-start gap-4">
-                        <div class="w-11 h-11 rounded-xl bg-red-50 text-nepalRed flex items-center justify-center shrink-0">
-                            <i class="fa-solid fa-user-tie text-lg"></i>
-                        </div>
-                        <div>
-                            <div class="text-xs font-bold text-slate-400 uppercase">
-                                <span class="fr-inline">Président</span><span class="ne-inline">अध्यक्ष</span>
-                            </div>
-                            <div class="font-bold text-slate-900 text-base">Ganga Ram Ghale</div>
-                        </div>
-                    </div>
-
-                    <!-- Address (Article 3) -->
-                    <div class="flex items-start gap-4">
-                        <div class="w-11 h-11 rounded-xl bg-blue-50 text-nepalBlue flex items-center justify-center shrink-0">
-                            <i class="fa-solid fa-location-dot text-lg"></i>
-                        </div>
-                        <div>
-                            <div class="text-xs font-bold text-slate-400 uppercase">
-                                <span class="fr-inline">Siège Social (Article 3)</span><span class="ne-inline">कार्यालय ठेगाना (धारा ३)</span>
-                            </div>
-                            <a href="https://maps.google.com/?q=27+Rue+Andre+Gide,+11400+Castelnaudary,+France" target="_blank" class="font-bold text-slate-900 hover:text-nepalBlue transition text-base block">
-                                27 Rue André Gide<br>11400 Castelnaudary, France
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Phone -->
-                    <div class="flex items-start gap-4">
-                        <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
-                            <i class="fa-solid fa-phone text-lg"></i>
-                        </div>
-                        <div>
-                            <div class="text-xs font-bold text-slate-400 uppercase">
-                                <span class="fr-inline">Téléphone</span><span class="ne-inline">टेलिफोन</span>
-                            </div>
-                            <a href="tel:+33768328803" class="font-bold text-slate-900 hover:text-emerald-600 transition text-base">
-                                07 68 32 88 03
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Email -->
-                    <div class="flex items-start gap-4">
-                        <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
-                            <i class="fa-solid fa-envelope text-lg"></i>
-                        </div>
-                        <div>
-                            <div class="text-xs font-bold text-slate-400 uppercase">
-                                <span class="fr-inline">Adresse Email</span><span class="ne-inline">इमेल ठेगाना</span>
-                            </div>
-                            <div class="flex items-center gap-2 flex-wrap">
-                                <a href="mailto:associationcastelnepal@mail.fr" class="font-bold text-slate-900 hover:text-amber-600 transition text-sm sm:text-base break-all">
-                                    associationcastelnepal@mail.fr
-                                </a>
-                                <button type="button" onclick="copyEmail()" class="px-2 py-1 text-xs rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold transition" title="Copier l'email">
-                                    <i class="fa-regular fa-copy"></i>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+    <!-- LIGHTBOX MODAL -->
+    <div id="lightbox-modal" onclick="closeLightbox()" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="relative max-w-4xl w-full bg-slate-900 rounded-2xl overflow-hidden shadow-2xl border border-slate-700" onclick="event.stopPropagation()">
+            <button type="button" onclick="closeLightbox()" aria-label="Fermer"
+                    class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-black/65 hover:bg-nepalRed text-white flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <img id="lightbox-img" src="" alt="" class="w-full max-h-[78vh] object-contain bg-black">
+            <div class="p-4 sm:p-5 bg-slate-900 text-white">
+                <p id="lightbox-caption" class="text-base sm:text-lg font-semibold"></p>
             </div>
+        </div>
+    </div>
 
-            <!-- Contact Message Form & Map -->
-            <div class="lg:col-span-7 space-y-6">
-                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
-                    <h3 class="text-xl font-bold text-slate-900 mb-4">
-                        <span class="fr-inline">Envoyer un Message à l'Association</span>
-                        <span class="ne-inline">संस्थालाई सन्देश पठाउनुहोस्</span>
-                    </h3>
-                    <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
-                        <div class="grid sm:grid-cols-2 gap-4">
-                            <div>
-                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">
-                                    <span class="fr-inline">Nom complet *</span><span class="ne-inline">पूरा नाम *</span>
-                                </label>
-                                <input type="text" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-nepalBlue outline-none text-sm">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">
-                                    <span class="fr-inline">Email ou Téléphone *</span><span class="ne-inline">इमेल वा फोन *</span>
-                                </label>
-                                <input type="text" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-nepalBlue outline-none text-sm">
-                            </div>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">
-                                <span class="fr-inline">Sujet *</span><span class="ne-inline">विषय *</span>
-                            </label>
-                            <input type="text" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-nepalBlue outline-none text-sm">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">
-                                <span class="fr-inline">Message *</span><span class="ne-inline">सन्देश *</span>
-                            </label>
-                            <textarea rows="3" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-nepalBlue outline-none text-sm"></textarea>
-                        </div>
-                        <button type="submit" class="px-6 py-3 rounded-xl bg-nepalRed hover:bg-red-700 text-white font-bold shadow transition flex items-center gap-2">
-                            <i class="fa-solid fa-paper-plane"></i>
-                            <span class="fr-inline">Envoyer le Message</span>
-                            <span class="ne-inline">सन्देश पठाउनुहोस्</span>
-                        </button>
-                    </form>
+    <!-- FOOTER / CONTACT -->
+    <footer id="contact" class="bg-himalayaSlate text-slate-300 pt-14 pb-8 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-8 pb-10 border-b border-slate-800">
+            <div>
+                <h3 class="font-display text-white font-bold text-lg mb-2">Association Népalaise de Castelnaudary</h3>
+                <p class="text-sm text-slate-400 fr-text">Association régie par la loi du 1er juillet 1901, fondée en 2026.</p>
+                <p class="text-sm text-slate-400 ne-text font-nepali">सन् २०२६ मा स्थापित, फ्रान्सको १९०१ को कानुनअन्तर्गत सञ्चालित संस्था।</p>
+            </div>
+            <div class="space-y-2 text-sm">
+                <div class="font-semibold text-white">
+                    <span class="fr-inline">Coordonnées</span><span class="ne-inline font-nepali">सम्पर्क विवरण</span>
                 </div>
-
-                <!-- Embedded OpenStreetMap for Castelnaudary -->
-                <div class="rounded-2xl overflow-hidden border border-slate-200 shadow-sm h-56 bg-slate-200 relative">
-                    <iframe 
-                        title="Carte de Castelnaudary - 27 Rue André Gide"
-                        width="100%" 
-                        height="100%" 
-                        frameborder="0" 
-                        scrolling="no" 
-                        marginheight="0" 
-                        marginwidth="0" 
-                        src="https://www.openstreetmap.org/export/embed.html?bbox=1.9400%2C43.3080%2C1.9680%2C43.3240&amp;layer=mapnik&amp;marker=43.3160%2C1.9540">
-                    </iframe>
+                <div><i class="fa-solid fa-location-dot text-nepalRed mr-2"></i>27 Rue André Gide, 11400 Castelnaudary</div>
+                <div><i class="fa-solid fa-phone text-emerald-400 mr-2"></i>07 68 32 88 03</div>
+                <div><i class="fa-solid fa-envelope text-amber-400 mr-2"></i>associationcastelnepal@mail.fr</div>
+            </div>
+            <div class="space-y-2 text-sm">
+                <div class="font-semibold text-white">
+                    <span class="fr-inline">Langue du site</span><span class="ne-inline font-nepali">भाषा छान्नुहोस्</span>
+                </div>
+                <div class="flex gap-2 pt-1">
+                    <button type="button" onclick="setLanguage('fr')" class="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold">Français</button>
+                    <button type="button" onclick="setLanguage('ne')" class="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold font-nepali">नेपाली</button>
                 </div>
             </div>
         </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer class="bg-himalayaSlate text-slate-300 pt-14 pb-8 border-t border-slate-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid md:grid-cols-3 gap-10 pb-10 border-b border-slate-800">
-                <div>
-                    <h4 class="font-display font-bold text-white text-lg">Association Népalaise de Castelnaudary</h4>
-                    <p class="text-xs text-amber-400 font-semibold mt-1">Fondée en 2026 • Loi du 1er juillet 1901</p>
-                    <p class="text-sm text-slate-400 mt-3 leading-relaxed fr-text">
-                        Rassembler la communauté népalaise, promouvoir la solidarité, l'entraide et les échanges culturels entre le Népal et la France.
-                    </p>
-                    <p class="text-sm text-slate-400 mt-3 leading-relaxed ne-text font-nepali">
-                        नेपाली समुदायलाई एकताबद्ध गर्दै नेपाल र फ्रान्सबीच सद्भाव, सहयोग र सांस्कृतिक आदानप्रदान प्रवर्द्धन गर्ने संस्था।
-                    </p>
-                </div>
-
-                <div>
-                    <h4 class="font-bold text-white text-sm uppercase tracking-wider mb-4">
-                        <span class="fr-inline">Navigation Rapide</span>
-                        <span class="ne-inline">छिटो लिङ्कहरू</span>
-                    </h4>
-                    <ul class="space-y-2 text-sm">
-                        <li><a href="#accueil" class="hover:text-white transition"><span class="fr-inline">Accueil</span><span class="ne-inline">गृहपृष्ठ</span></a></li>
-                        <li><a href="#missions" class="hover:text-white transition"><span class="fr-inline">Nos Missions (Article 2)</span><span class="ne-inline">हाम्रा उद्देश्यहरू (धारा २)</span></a></li>
-                        <li><a href="#statuts" class="hover:text-white transition"><span class="fr-inline">Bureau & Statuts</span><span class="ne-inline">कार्यसमिति र विधान</span></a></li>
-                        <li><a href="#adhesion" class="hover:text-white transition"><span class="fr-inline">Devenir Membre</span><span class="ne-inline">सदस्यता</span></a></li>
-                        <li><a href="#galerie" class="hover:text-white transition"><span class="fr-inline">Galerie Népal</span><span class="ne-inline">नेपाल ग्यालरी</span></a></li>
-                    </ul>
-                </div>
-
-                <div>
-                    <h4 class="font-bold text-white text-sm uppercase tracking-wider mb-4">
-                        <span class="fr-inline">Contact Officiel</span>
-                        <span class="ne-inline">आधिकारिक सम्पर्क</span>
-                    </h4>
-                    <ul class="space-y-2.5 text-sm">
-                        <li class="flex items-center gap-2.5">
-                            <i class="fa-solid fa-user-tie text-amber-400"></i>
-                            <span>Président : <strong class="text-white">Ganga Ram Ghale</strong></span>
-                        </li>
-                        <li class="flex items-start gap-2.5">
-                            <i class="fa-solid fa-location-dot text-nepalRed mt-1"></i>
-                            <span>27 Rue André Gide, 11400 Castelnaudary</span>
-                        </li>
-                        <li class="flex items-center gap-2.5">
-                            <i class="fa-solid fa-phone text-emerald-400"></i>
-                            <a href="tel:+33768328803" class="hover:text-white">07 68 32 88 03</a>
-                        </li>
-                        <li class="flex items-center gap-2.5">
-                            <i class="fa-solid fa-envelope text-sky-400"></i>
-                            <a href="mailto:associationcastelnepal@mail.fr" class="hover:text-white break-all">associationcastelnepal@mail.fr</a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
-                <p>© 2026 Association Népalaise de Castelnaudary. Tous droits réservés.</p>
-                <p>Castelnaudary (11400) • France 🇫🇷 & Népal 🇳🇵</p>
-            </div>
+        <div class="max-w-7xl mx-auto pt-6 text-center text-xs text-slate-500">
+            © 2026 Association Népalaise de Castelnaudary. Tous droits réservés.
         </div>
     </footer>
 
-    <!-- CUSTOM NOTIFICATION TOAST / MODAL (No browser alert()) -->
-    <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-200 text-center space-y-4 transform transition-all">
-            <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl mx-auto">
-                <i class="fa-solid fa-check"></i>
-            </div>
-            <h3 id="modal-title" class="text-xl font-bold text-slate-900">Confirmation</h3>
-            <p id="modal-body" class="text-sm text-slate-600 leading-relaxed"></p>
-            <div class="pt-2 flex flex-col sm:flex-row gap-2.5 justify-center">
-                <a id="modal-mailto" href="mailto:associationcastelnepal@mail.fr" class="hidden px-5 py-2.5 rounded-xl bg-nepalRed text-white text-sm font-bold hover:bg-red-700 transition">
-                    <i class="fa-solid fa-envelope mr-1.5"></i> Envoyer par Email
-                </a>
-                <button type="button" onclick="closeModal()" class="px-5 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-bold hover:bg-slate-800 transition">
-                    Fermer / बन्द गर्नुहोस्
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- LIGHTBOX MODAL FOR NEPAL GALLERY -->
-    <div id="lightbox-modal" onclick="closeLightbox()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 p-4">
-        <div class="max-w-4xl w-full relative" onclick="event.stopPropagation()">
-            <button type="button" onclick="closeLightbox()" class="absolute -top-11 right-0 text-white hover:text-amber-400 text-2xl p-2" aria-label="Fermer">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-            <img id="lightbox-img" src="" alt="Photo du Népal" class="w-full max-h-[78vh] object-contain rounded-2xl shadow-2xl">
-            <div class="mt-3 text-center text-white">
-                <h4 id="lightbox-title-fr" class="font-bold text-lg"></h4>
-                <p id="lightbox-title-ne" class="text-sm text-amber-300 font-nepali"></p>
-            </div>
-        </div>
-    </div>
-
-    <!-- JAVASCRIPT INTERACTIVITY -->
     <script>
-        // 1. Bilingual Toggle (Français / Nepali)
-        let currentLang = 'fr';
+        // Switch language between French and Nepali
         function setLanguage(lang) {
-            currentLang = lang;
             document.body.classList.remove('lang-fr', 'lang-ne');
-            document.body.classList.add('lang-' + lang);
-            document.documentElement.lang = lang;
+            document.body.classList.add(lang === 'ne' ? 'lang-ne' : 'lang-fr');
 
             const btnFr = document.getElementById('btn-fr');
             const btnNe = document.getElementById('btn-ne');
 
-            if (lang === 'fr') {
-                btnFr.className = 'px-3 py-1.5 text-xs font-bold rounded-full bg-nepalBlue text-white shadow-sm transition';
-                btnNe.className = 'px-3 py-1.5 text-xs font-bold rounded-full text-slate-600 hover:text-slate-900 transition';
-            } else {
-                btnNe.className = 'px-3 py-1.5 text-xs font-bold rounded-full bg-nepalRed text-white shadow-sm transition';
+            if (lang === 'ne') {
+                btnNe.className = 'px-3 py-1.5 text-xs font-bold rounded-full bg-nepalBlue text-white shadow-sm transition font-nepali';
                 btnFr.className = 'px-3 py-1.5 text-xs font-bold rounded-full text-slate-600 hover:text-slate-900 transition';
+            } else {
+                btnFr.className = 'px-3 py-1.5 text-xs font-bold rounded-full bg-nepalBlue text-white shadow-sm transition';
+                btnNe.className = 'px-3 py-1.5 text-xs font-bold rounded-full text-slate-600 hover:text-slate-900 transition font-nepali';
             }
         }
 
-        // 2. Mobile Navigation Menu Toggle
-        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        // Mobile menu toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
-        mobileMenuBtn.addEventListener('click', () => {
+
+        mobileBtn.addEventListener('click', () => {
             mobileMenu.classList.toggle('hidden');
         });
+
         function closeMobileMenu() {
             mobileMenu.classList.add('hidden');
         }
 
-        // 3. Statuts Accordion Toggle
-        function toggleAccordion(id) {
-            const content = document.getElementById(id);
-            const icon = document.getElementById('icon-' + id);
-            content.classList.toggle('hidden');
-            icon.classList.toggle('rotate-180');
-        }
+        // Membership form feedback
+        document.getElementById('membership-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const feedback = document.getElementById('form-feedback');
+            const isNepali = document.body.classList.contains('lang-ne');
+            feedback.textContent = isNepali
+                ? 'धन्यवाद! तपाईंको आवेदन प्राप्त भयो। हामी छिट्टै सम्पर्क गर्नेछौँ।'
+                : 'Merci ! Votre demande a bien été enregistrée. Nous vous contacterons prochainement.';
+            feedback.classList.remove('hidden');
+            e.target.reset();
+        });
 
-        // 4. Online Membership Form Submission (with prefilled mailto fallback)
-        function handleMembershipSubmit(event) {
-            event.preventDefault();
-            const prenom = document.getElementById('mem-prenom').value.trim();
-            const nom = document.getElementById('mem-nom').value.trim();
-            const tel = document.getElementById('mem-tel').value.trim();
-            const email = document.getElementById('mem-email').value.trim();
-            const adresse = document.getElementById('mem-adresse').value.trim();
-            const type = document.getElementById('mem-type').value;
+        // Lightbox modal with graceful placeholder fallback
+        function openLightbox(src, fallbackSrc, titleFr, titleNe) {
+            const modal = document.getElementById('lightbox-modal');
+            const img = document.getElementById('lightbox-img');
+            const caption = document.getElementById('lightbox-caption');
+            const isNepali = document.body.classList.contains('lang-ne');
 
-            const subject = encodeURIComponent(`Demande d'adhésion - ${prenom} ${nom}`);
-            const body = encodeURIComponent(
-                `Bonjour Monsieur le Président Ganga Ram Ghale,\n\n` +
-                `Je souhaite adhérer à l'Association Népalaise de Castelnaudary :\n` +
-                `- Nom & Prénom : ${prenom} ${nom}\n` +
-                `- Qualité souhaitée : ${type}\n` +
-                `- Téléphone : ${tel}\n` +
-                `- Email : ${email}\n` +
-                `- Adresse : ${adresse}\n\n` +
-                `J'accepte les statuts et le règlement intérieur de l'association.\nCordialement.`
-            );
+            img.onerror = function () {
+                this.onerror = null;
+                this.src = fallbackSrc;
+            };
+            img.src = src;
+            img.alt = isNepali ? titleNe : titleFr;
+            caption.textContent = isNepali ? titleNe : titleFr;
+            caption.className = isNepali ? 'text-base sm:text-lg font-semibold font-nepali' : 'text-base sm:text-lg font-semibold';
 
-            const mailtoLink = document.getElementById('modal-mailto');
-            mailtoLink.href = `mailto:associationcastelnepal@mail.fr?subject=${subject}&body=${body}`;
-            mailtoLink.classList.remove('hidden');
-
-            const title = currentLang === 'fr' 
-                ? `Merci ${prenom} ${nom} !` 
-                : `धन्यवाद ${prenom} ${nom} !`;
-            const msg = currentLang === 'fr'
-                ? `Votre bulletin d'adhésion (${type}) a bien été préparé. Vous pouvez finaliser l'envoi directement par email au Bureau (associationcastelnepal@mail.fr) ou contacter le Président Ganga Ram Ghale au 07 68 32 88 03.`
-                : `तपाईंको सदस्यता आवेदन (${type}) तयार भएको छ। सिधै कार्यसमितिको इमेल (associationcastelnepal@mail.fr) मा पठाउन तलको बटन थिच्नुहोस् वा अध्यक्ष गंगा राम घले (07 68 32 88 03) सँग सम्पर्क गर्नुहोस्।`;
-
-            showModal(title, msg);
-            event.target.reset();
-        }
-
-        // 5. Contact Form Submission
-        function handleContactSubmit(event) {
-            event.preventDefault();
-            document.getElementById('modal-mailto').classList.add('hidden');
-            const title = currentLang === 'fr' ? 'Message Enregistré' : 'सन्देश प्राप्त भयो';
-            const msg = currentLang === 'fr'
-                ? 'Merci pour votre message à l\'Association Népalaise de Castelnaudary. Le Bureau ou le Président Ganga Ram Ghale vous répondra dans les plus brefs délais.'
-                : 'Association Népalaise de Castelnaudary लाई सन्देश पठाउनुभएकोमा धन्यवाद। अध्यक्ष गंगा राम घले वा कार्यसमितिले छिट्टै सम्पर्क गर्नेछ।';
-            showModal(title, msg);
-            event.target.reset();
-        }
-
-        // 6. Copy Email Helper using execCommand fallback
-        function copyEmail() {
-            const tempInput = document.createElement('input');
-            tempInput.value = 'associationcastelnepal@mail.fr';
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            document.execCommand('copy');
-            document.body.removeChild(tempInput);
-
-            document.getElementById('modal-mailto').classList.add('hidden');
-            showModal(
-                currentLang === 'fr' ? 'Adresse Email Copiée' : 'इमेल प्रतिलिपि गरियो',
-                'associationcastelnepal@mail.fr'
-            );
-        }
-
-        // 7. Custom Modal Controls
-        function showModal(title, body) {
-            document.getElementById('modal-title').textContent = title;
-            document.getElementById('modal-body').textContent = body;
-            const modal = document.getElementById('custom-modal');
             modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-        function closeModal() {
-            const modal = document.getElementById('custom-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
+            document.body.style.overflow = 'hidden';
         }
 
-        // 8. Gallery Lightbox Controls
-        function openLightbox(src, titleFr, titleNe) {
-            document.getElementById('lightbox-img').src = src;
-            document.getElementById('lightbox-title-fr').textContent = titleFr;
-            document.getElementById('lightbox-title-ne').textContent = titleNe;
-            const lb = document.getElementById('lightbox-modal');
-            lb.classList.remove('hidden');
-            lb.classList.add('flex');
-        }
         function closeLightbox() {
-            const lb = document.getElementById('lightbox-modal');
-            lb.classList.add('hidden');
-            lb.classList.remove('flex');
+            const modal = document.getElementById('lightbox-modal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = '';
         }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLightbox();
+        });
     </script>
 </body>
 </html>
