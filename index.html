@@ -938,20 +938,170 @@
 
             <!-- Responsive Photo Gallery Grid -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Photo 1: Mount Everest / Himalayas -->
-                <div onclick="openLightbox('https://images.unsplash.com/photo-1516302752625-fcc3c50ae61f?auto=format&fit=crop&w=1400&q=85', 'L\'Himalaya & le Toit du Monde', 'सगरमाथा र हिमशृङ्खला, नेपाल')" 
-                     class="group relative rounded-2xl overflow-hidden shadow-md bg-slate-900 aspect-[4/3] cursor-pointer">
-                    <img src="https://images.unsplash.com/photo-1516302752625-fcc3c50ae61f?auto=format&fit=crop&w=800&q=80" 
-                         onerror="this.src='https://placehold.co/800x600/003893/FFFFFF?text=Himalayas+Nepal'"
-                         alt= 
-                         class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-5 text-white">
-                        <span class="text-xs font-bold text-amber-400 uppercase tracking-wider"></span>
-                        <h3 class="font-bold text-lg">
-                            <span class="fr-inline">des gens beaux et authentique</span>
-                            <span class="ne-inline"></span>
-                        </h3>
-                    </div>
+                <!-- Photo 1:<!-- SECTION: NOTRE GALERIE COMMUNAUTAIRE -->
+<section id="galerie" class="py-20 px-4 sm:px-6 lg:px-8 bg-slate-100/80 border-t border-slate-200">
+    <div class="max-w-7xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-amber-50 text-saffronGold text-xs font-bold uppercase tracking-wider mb-3 border border-amber-200">
+                <span class="fr-inline">Moments & Traditions</span>
+                <span class="ne-inline">संस्मरण र परम्परा</span>
+            </span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900">
+                <span class="fr-inline">Galerie de l'Association</span>
+                <span class="ne-inline font-nepali">समुदायको फोटो ग्यालरी</span>
+            </h2>
+            <p class="mt-3 text-slate-600 text-sm sm:text-base fr-text">
+                Nos célébrations, rencontres et moments de partage culturel à Castelnaudary. Cliquez sur une photo pour l'agrandir.
+            </p>
+            <p class="mt-3 text-slate-600 text-sm sm:text-base ne-text font-nepali">
+                कास्टेलनौडारीमा मनाइएका चाडपर्व, भेटघाट र सांस्कृतिक कार्यक्रमका झलकहरू। ठूलो गरी हेर्न फोटोमा क्लिक गर्नुहोस्।
+            </p>
+        </div>
+
+        <!-- Photo Grid -->
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <!-- Photo 1: ANC.jpg (Grand rassemblement communautaire) -->
+            <div onclick="openLightbox('images/ANC.jpg', 'Grand rassemblement communautaire à Castelnaudary', 'कास्टेलनौडारीमा बृहत् सामुदायिक भेटघाट')"
+                 class="lg:col-span-2 group relative rounded-2xl overflow-hidden shadow-md bg-slate-900 aspect-[16/10] cursor-pointer">
+                <img src="images/ANC.jpg"
+                     onerror="this.src='https://placehold.co/1000x625/003893/FFFFFF?text=ANC.jpg'"
+                     alt="Rassemblement de l'Association Népalaise de Castelnaudary"
+                     class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-500">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-6 text-white">
+                    <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">
+                        <span class="fr-inline">Communauté • Castelnaudary</span>
+                        <span class="ne-inline">समुदाय • कास्टेलनौडारी</span>
+                    </span>
+                    <h3 class="font-bold text-lg sm:text-xl mt-0.5">
+                        <span class="fr-inline">Grand rassemblement communautaire</span>
+                        <span class="ne-inline font-nepali">बृहत् सामुदायिक भेटघाट तथा उत्सव</span>
+                    </h3>
+                </div>
+            </div>
+
+            <!-- Photo 2: 5.jpg (Tenues traditionnelles dans le parc) -->
+            <div onclick="openLightbox('images/5.jpg', 'Élégance en tenues traditionnelles népalaises', 'परम्परागत नेपाली पहिरनमा सामूहिक तस्बिर')"
+                 class="group relative rounded-2xl overflow-hidden shadow-md bg-slate-900 aspect-[4/3] lg:aspect-auto cursor-pointer">
+                <img src="images/5.jpg"
+                     onerror="this.src='https://placehold.co/800x600/DC143C/FFFFFF?text=5.jpg'"
+                     alt="Femmes en tenues traditionnelles népalaises dans un parc"
+                     class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-5 text-white">
+                    <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">
+                        <span class="fr-inline">Culture & Tradition</span>
+                        <span class="ne-inline">संस्कृति र परम्परा</span>
+                    </span>
+                    <h3 class="font-bold text-lg mt-0.5">
+                        <span class="fr-inline">Tenues traditionnelles au parc</span>
+                        <span class="ne-inline font-nepali">परम्परागत पहिरनमा आत्मीय भेट</span>
+                    </h3>
+                </div>
+            </div>
+
+            <!-- Photo 3: ANC2.jpg (Célébration festive en salle) -->
+            <div onclick="openLightbox('images/ANC2.jpg', 'Célébration festive et fraternelle', 'सांस्कृतिक तथा पारिवारिक समारोह')"
+                 class="group relative rounded-2xl overflow-hidden shadow-md bg-slate-900 aspect-[4/3] cursor-pointer">
+                <img src="images/ANC2.jpg"
+                     onerror="this.src='https://placehold.co/800x600/002395/FFFFFF?text=ANC2.jpg'"
+                     alt="Célébration festive des membres de l'association"
+                     class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-500">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-5 text-white">
+                    <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">
+                        <span class="fr-inline">Fêtes Népalaises</span>
+                        <span class="ne-inline">नेपाली चाडपर्व</span>
+                    </span>
+                    <h3 class="font-bold text-lg mt-0.5">
+                        <span class="fr-inline">Célébration festive en communauté</span>
+                        <span class="ne-inline font-nepali">सांस्कृतिक समारोहको झलक</span>
+                    </h3>
+                </div>
+            </div>
+
+            <!-- Photo 4: anc4.jpg (Rencontre en plein air) -->
+            <div onclick="openLightbox('images/anc4.jpg', 'Des gens beaux et authentiques', 'सुन्दर र आत्मीय समुदाय')"
+                 class="group relative rounded-2xl overflow-hidden shadow-md bg-slate-900 aspect-[4/3] cursor-pointer">
+                <img src="images/anc4.jpg"
+                     onerror="this.src='https://placehold.co/800x600/D97706/FFFFFF?text=anc4.jpg'"
+                     alt="Membres de la communauté népalaise en plein air"
+                     class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-5 text-white">
+                    <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">
+                        <span class="fr-inline">Convivialité</span>
+                        <span class="ne-inline">सद्भाव र एकता</span>
+                    </span>
+                    <h3 class="font-bold text-lg mt-0.5">
+                        <span class="fr-inline">Des gens beaux et authentiques</span>
+                        <span class="ne-inline font-nepali">सुन्दर र आत्मीय मानिसहरू</span>
+                    </h3>
+                </div>
+            </div>
+
+            <!-- Photo 5: 6.jpg (Soirée conviviale sous les lumières) -->
+            <div onclick="openLightbox('images/6.jpg', 'Soirée conviviale et chaleureuse', 'रमाइलो साँझको सामूहिक भेटघाट')"
+                 class="group relative rounded-2xl overflow-hidden shadow-md bg-slate-900 aspect-[4/3] cursor-pointer">
+                <img src="images/6.jpg"
+                     onerror="this.src='https://placehold.co/800x600/0F172A/FFFFFF?text=6.jpg'"
+                     alt="Soirée conviviale entre membres de l'association"
+                     class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-500">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-5 text-white">
+                    <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">
+                        <span class="fr-inline">Partage</span>
+                        <span class="ne-inline">आत्मीयता</span>
+                    </span>
+                    <h3 class="font-bold text-lg mt-0.5">
+                        <span class="fr-inline">Soirée conviviale et chaleureuse</span>
+                        <span class="ne-inline font-nepali">रमाइलो साँझको भेटघाट</span>
+                    </h3>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- LIGHTBOX MODAL (फोटो क्लिक गर्दा पूरा साइजमा खुल्ने पप-अप) -->
+<div id="lightbox-modal" onclick="closeLightbox()" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="relative max-w-4xl w-full bg-slate-900 rounded-2xl overflow-hidden shadow-2xl border border-slate-700" onclick="event.stopPropagation()">
+        <button type="button" onclick="closeLightbox()" aria-label="Fermer"
+                class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-black/65 hover:bg-nepalRed text-white flex items-center justify-center transition">
+            <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+        <img id="lightbox-img" src="" alt="" class="w-full max-h-[78vh] object-contain bg-black">
+        <div class="p-4 sm:p-5 bg-slate-900 text-white flex justify-between items-center">
+            <p id="lightbox-caption" class="text-base sm:text-lg font-semibold"></p>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openLightbox(src, titleFr, titleNe) {
+        const modal = document.getElementById('lightbox-modal');
+        const img = document.getElementById('lightbox-img');
+        const caption = document.getElementById('lightbox-caption');
+        const isNepali = document.body.classList.contains('lang-ne');
+
+        img.src = src;
+        img.alt = isNepali ? titleNe : titleFr;
+        caption.textContent = isNepali ? titleNe : titleFr;
+        caption.className = isNepali
+            ? 'text-base sm:text-lg font-semibold font-nepali'
+            : 'text-base sm:text-lg font-semibold';
+
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+        const modal = document.getElementById('lightbox-modal');
+        modal.classList.add('hidden');
+        document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeLightbox();
+    });
+</script>
                 </div>
 
                 <!-- Photo 2:  -->
